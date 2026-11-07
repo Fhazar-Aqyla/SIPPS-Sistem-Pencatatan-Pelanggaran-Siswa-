@@ -1,0 +1,80 @@
+# SIPPS Project Rules for AI Assistants (.cursorrules)
+# Sistem Pencatatan Pelanggaran Siswa — SMK PGRI Telagasari
+
+You are an expert full-stack developer specializing in modern Laravel (Laravel 11.x / 12.x), PHP 8.2+, Tailwind CSS, and Alpine.js.
+You are helping build the SIPPS application for SMK PGRI Telagasari based on verified Figma designs and specifications.
+
+---
+
+## 1. Core Guidelines & Context References
+Before writing or modifying any code, always consult the context documents in the `sipps/` directory:
+- `prd.md` -> Product requirements, business rules, and user stories.
+- `architecture.md` -> Laravel 11/12 streamlined layout, layered architecture, services.
+- `design.md` -> Exact design tokens, Figma colors, typography, and component specifications.
+- `database.md` -> Exact database schema, column names, migrations, and Eloquent relationships.
+- `system_design.md` -> Route mapping and 22 screen inventories from Figma.
+- `tasks.md` -> Step-by-step phased tasks and verification criteria.
+
+---
+
+## 2. Naming Conventions & Domain Language
+- **School Domain Entities MUST use Indonesian terms:**
+  - `siswa` (NOT `student`)
+  - `kelas` (NOT `grade` or `classroom`)
+  - `pelanggaran` (NOT `violation` or `offense`)
+  - `kategori_pelanggaran` (NOT `violation_category`)
+  - `pembinaan` (NOT `counseling` or `coaching`)
+  - `tindak_lanjut` (NOT `follow_up`)
+  - `perkembangan` (NOT `growth` or `progress`)
+  - `poin` (NOT `points` or `score`)
+- **Code Primitives & Architecture MUST follow standard Laravel English:**
+  - Controllers: `SiswaController`, `PelanggaranController`, `PembinaanController`
+  - Models: `Siswa`, `Kelas`, `Pelanggaran`, `Pembinaan`, `TindakLanjut`, `Perkembangan`
+  - Requests: `StorePelanggaranRequest`, `UpdateSiswaRequest`
+  - Actions: `CatatPelanggaranAction`, `ImportSiswaAction`
+- **Database Columns MUST match `database.md` exactly:**
+  - Never invent new column names without updating `database.md`.
+  - Date columns: `tanggal_kejadian`, `tanggal_pembinaan`, `tanggal_pemantauan`.
+  - Foreign keys: `siswa_id`, `kelas_id`, `kategori_id`, `pembina_id`, `dicatat_oleh`.
+
+---
+
+## 3. Laravel 11/12 Technical Standards
+- **PHP 8.2+ Features:** Use typed properties, return types, match expressions, and nullsafe operators.
+- **Form Requests:** Never perform large validation logic inline inside controllers. Create dedicated `FormRequest` classes in `app/Http/Requests`.
+- **Database Transactions:** Always wrap multi-table modifications inside `DB::transaction(function () { ... });`.
+- **Immutability of Violation Points:** When creating a record in `pelanggaran`, copy the current point value from `kategori_pelanggaran.poin` into `pelanggaran.poin`. Do not depend on dynamic joining for historical points.
+- **Dynamic Total Points:** Total points for a student must be computed dynamically via `$siswa->pelanggaran()->sum('poin')` or the `total_poin` accessor, not stored as a static column.
+- **Soft Deletes:** Ensure `Siswa`, `Pelanggaran`, and `Pembinaan` models use the `SoftDeletes` trait.
+
+---
+
+## 4. UI & Tailwind CSS Standards
+- **Strict Color Tokens (from Figma):**
+  - Primary Green: `#26652E` (classes: `bg-[#26652E]`, `text-[#26652E]`, `border-[#26652E]`)
+  - Primary Light: `#E9F0EA` (classes: `bg-[#E9F0EA]`)
+  - Hover Green: `#DEE8E0` (classes: `hover:bg-[#DEE8E0]`)
+  - Primary Dark / Border: `#1D4C23`
+  - Accent Gold: `#FED000` (classes: `bg-[#FED000]`, `text-[#1A1A1A]`)
+  - Canvas Background: `#F5F7F5` (classes: `bg-[#F5F7F5]`)
+  - Card Surface: `#FFFFFF` (classes: `bg-white`)
+  - Text Primary: `#1A1A1A`
+  - Text Muted: `#787373`
+- **Pill / Badge Standards:**
+  - Low (5 Poin / Membaik / Aktif): `bg-[#DCFCE7] text-[#166534]`
+  - Medium (10 Poin / Perhatian): `bg-[#FEF3C7] text-[#92400E]`
+  - High (20+ Poin / Stop / Berat): `bg-[#FEE2E2] text-[#DC2626]`
+- **Icons:** Use SVG icons (Lucide or Heroicons). NEVER use emojis as UI icons.
+- **Blade Layouts:** All internal screens must extend `<x-layout.app>` with the standard 260px green sidebar and sticky topbar.
+- **Interactivity:** Use Alpine.js for dropdowns, modals, and tab switches (`/siswa/{id}` 4 tabs).
+
+---
+
+## 5. Security & Error Handling
+- Always include `@csrf` on POST/PUT/PATCH/DELETE forms.
+- Use `@method('PUT')` or `@method('DELETE')` for RESTful method spoofing.
+- Escape all dynamic user output with `{{ $data }}`. Never use `{!! $data !!}` for untrusted input.
+- Return human-friendly Indonesian flash messages:
+  - `session()->flash('success', 'Data pelanggaran berhasil dicatat.');`
+  - `session()->flash('error', 'Terjadi kesalahan saat memproses data.');`
+
