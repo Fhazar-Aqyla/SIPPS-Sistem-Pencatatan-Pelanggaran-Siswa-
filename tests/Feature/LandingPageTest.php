@@ -7,7 +7,8 @@ use Tests\TestCase;
 class LandingPageTest extends TestCase
 {
     /**
-     * Test that the landing page renders successfully with proper branding.
+     * Test that the landing page renders successfully with proper branding,
+     * navigation, hero, pillars, features, FAQ, and footer.
      */
     public function test_landing_page_renders_successfully(): void
     {
@@ -22,6 +23,8 @@ class LandingPageTest extends TestCase
         $response->assertSee('Keputusan Berbasis Data');
         $response->assertSee('Fitur Unggulan');
         $response->assertSee('Alur Sistem');
+        $response->assertSee('Frequently Asked Questions');
+        $response->assertSee('Tim Nirwana');
     }
 
     /**
