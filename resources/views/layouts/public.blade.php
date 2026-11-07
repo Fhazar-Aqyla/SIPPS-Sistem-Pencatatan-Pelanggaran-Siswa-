@@ -29,3 +29,4 @@
     @stack('scripts')
 </body>
 </html>
+
