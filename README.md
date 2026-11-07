@@ -118,3 +118,4 @@ Proyek ini dikembangkan oleh **Tim Nirwana** untuk tugas besar *Information Syst
 - **Hildan Anugrah Tamadi Putra** — Backend Developer
 - **Acep Ugan Saputra** — QA Testing
 - **Daffa Nazriel Zaidan** — UI/UX Designer
+
