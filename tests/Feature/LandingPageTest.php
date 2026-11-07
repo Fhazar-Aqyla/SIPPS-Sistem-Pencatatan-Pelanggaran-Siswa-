@@ -18,6 +18,10 @@ class LandingPageTest extends TestCase
         $response->assertSee('SMK PGRI Telagasari');
         $response->assertSee('Pencatatan Terstruktur');
         $response->assertSee('Masuk ke Dashboard');
+        $response->assertSee('Pilar 01');
+        $response->assertSee('Keputusan Berbasis Data');
+        $response->assertSee('Fitur Unggulan');
+        $response->assertSee('Alur Sistem');
     }
 
     /**

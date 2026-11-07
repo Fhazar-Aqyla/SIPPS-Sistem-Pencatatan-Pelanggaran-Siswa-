@@ -8,4 +8,10 @@
 
     <!-- Hero Section -->
     @include('components.landing.hero')
+
+    <!-- Tentang Kami (3 Pilar) -->
+    @include('components.landing.about')
+
+    <!-- Fitur Unggulan & Alur Sistem -->
+    @include('components.landing.features')
 @endsection
