@@ -1,95 +1,74 @@
-<footer class="bg-[#1A1A1A] text-white pt-16 pb-12 border-t border-neutral-800">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-12 border-b border-neutral-800">
-            <!-- Brand & Institution Info (2 Cols) -->
-            <div class="lg:col-span-2 space-y-4">
-                <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-xl bg-[#26652E] flex items-center justify-center text-white font-bold shadow-md">
-                        <svg class="w-5 h-5 text-[#FED000]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
-                        </svg>
-                    </div>
-                    <div>
-                        <div class="flex items-center gap-1.5">
-                            <span class="text-xl font-extrabold tracking-tight text-white">SIPPS</span>
-                            <span class="w-2 h-2 rounded-full bg-[#FED000]"></span>
-                        </div>
-                        <p class="text-xs font-semibold text-neutral-400">SMK PGRI TELAGASARI</p>
-                    </div>
-                </div>
-                <p class="text-sm text-neutral-400 leading-relaxed max-w-sm">
-                    Sistem Informasi Pencatatan Pelanggaran & Bimbingan Konseling Siswa Terpadu. Menumbuhkan kedisiplinan berkarakter dengan pendekatan restoratif.
-                </p>
-                <div class="text-xs text-neutral-400 space-y-1 pt-2">
-                    <div class="flex items-center gap-2">
-                        <svg class="w-4 h-4 text-[#FED000]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-                        </svg>
-                        <span>Jl. Raya Telagasari - Kosambi No. 35, Karawang, Jawa Barat</span>
-                    </div>
-                    <div class="flex items-center gap-2">
-                        <svg class="w-4 h-4 text-[#FED000]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                        </svg>
-                        <span>smkpgritelagasari1@gmail.com</span>
-                    </div>
+<footer class="bg-[#26652E] text-white pt-16 pb-8" x-data="{ legalModal: null }">
+    <div class="max-w-[1320px] mx-auto px-6 lg:px-10">
+        <!-- Top Footer Row -->
+        <div class="flex flex-col md:flex-row justify-between gap-10 pb-14">
+            <!-- Brand Block -->
+            <div class="flex items-center gap-5">
+                <img src="{{ asset('images/landing/01-landing-page-icon-07.svg') }}"
+                     alt="Logo SIPP"
+                     class="w-20 sm:w-28 h-auto shrink-0" />
+                <div class="text-xl sm:text-2xl font-extrabold leading-[1.15] tracking-tight uppercase">
+                    SISTEM<br>PENCATATAN<br>PELANGGARAN
                 </div>
             </div>
 
-            <!-- Col 2: Navigasi Cepat -->
-            <div class="space-y-4">
-                <h4 class="text-sm font-bold uppercase tracking-wider text-white">Navigasi Halaman</h4>
-                <ul class="space-y-2.5 text-sm text-neutral-400">
-                    <li><a href="{{ route('landing') }}" class="hover:text-white transition-colors">Beranda</a></li>
-                    <li><a href="#tentang" class="hover:text-white transition-colors">Tentang SIPPS</a></li>
-                    <li><a href="#fitur" class="hover:text-white transition-colors">Fitur Unggulan</a></li>
-                    <li><a href="#alur" class="hover:text-white transition-colors">Alur Sistem</a></li>
-                    <li><a href="#faq" class="hover:text-white transition-colors">Pertanyaan Umum</a></li>
-                </ul>
-            </div>
+            <!-- Navigation & Help Columns -->
+            <div class="flex gap-16 sm:gap-24">
+                <div>
+                    <h4 class="text-xs font-medium tracking-[0.08em] text-white/75 uppercase mb-4">NAVIGATION</h4>
+                    <ul class="space-y-2.5 text-sm font-medium text-white">
+                        <li><a href="#home" class="hover:text-[#FED000] transition-colors">Home</a></li>
+                        <li><a href="#tentang" class="hover:text-[#FED000] transition-colors">Tentang</a></li>
+                        <li><a href="#fitur" class="hover:text-[#FED000] transition-colors">Fitur</a></li>
+                        <li><a href="#pertanyaan" class="hover:text-[#FED000] transition-colors">Pertanyaan</a></li>
+                    </ul>
+                </div>
 
-            <!-- Col 3: Akses Sistem Guru BK -->
-            <div class="space-y-4">
-                <h4 class="text-sm font-bold uppercase tracking-wider text-white">Akses Petugas BK</h4>
-                <ul class="space-y-2.5 text-sm text-neutral-400">
-                    <li>
-                        <a href="{{ route('login') }}" class="inline-flex items-center gap-1.5 text-white hover:text-[#FED000] font-semibold transition-colors">
-                            <span>Masuk Dashboard</span>
-                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
-                            </svg>
-                        </a>
-                    </li>
-                    <li><a href="{{ route('login') }}" class="hover:text-white transition-colors">Pemulihan Sandi</a></li>
-                    <li><span class="text-neutral-400 text-xs">Akun Terdaftar: Anggia Skyee (Guru BK)</span></li>
-                    <li><span class="inline-block mt-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#26652E] text-white">v1.0 Produksi</span></li>
-                </ul>
-            </div>
-
-            <!-- Col 4: Tim Pengembang (Tim Nirwana) -->
-            <div class="space-y-4">
-                <h4 class="text-sm font-bold uppercase tracking-wider text-white">Tim Pengembang</h4>
-                <div class="text-xs text-neutral-400 space-y-1.5 leading-relaxed">
-                    <p class="text-white font-semibold">Tim Nirwana</p>
-                    <p><span class="text-neutral-400">PM:</span> Fhazar Raffiful Aqyla</p>
-                    <p><span class="text-neutral-400">System Analyst:</span> Fadel R.</p>
-                    <p><span class="text-neutral-400">Front End:</span> Ferry Noer H.</p>
-                    <p><span class="text-neutral-400">Back End:</span> Hildan Anugrah T.P.</p>
-                    <p><span class="text-neutral-400">QA & UI/UX:</span> Acep U.S. & Daffa N.Z.</p>
+                <div>
+                    <h4 class="text-xs font-medium tracking-[0.08em] text-white/75 uppercase mb-4">HELP</h4>
+                    <ul class="space-y-2.5 text-sm font-medium text-white">
+                        <li><a href="{{ route('login') }}" class="hover:text-[#FED000] transition-colors">Login</a></li>
+                        <li><button @click="legalModal = 'terms'" type="button" class="hover:text-[#FED000] transition-colors cursor-pointer">Terms</button></li>
+                        <li><button @click="legalModal = 'privacy'" type="button" class="hover:text-[#FED000] transition-colors cursor-pointer">Privacy</button></li>
+                    </ul>
                 </div>
             </div>
         </div>
 
-        <!-- Bottom Copyright -->
-        <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-neutral-400">
-            <div>
-                &copy; {{ date('Y') }} <strong>SIPPS</strong> — SMK PGRI Telagasari. Hak Cipta Dilindungi Undang-Undang.
+        <!-- Divider + Copyright -->
+        <div class="border-t border-white/25 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/85">
+            <div>&copy; 2026 SIPP Alright Reserved</div>
+            <div>Powered By : Jasa Digital Nirwana</div>
+        </div>
+    </div>
+
+    <!-- Terms & Privacy Modal -->
+    <div x-show="legalModal !== null"
+         x-cloak
+         class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs"
+         @keydown.escape.window="legalModal = null">
+        <div @click.outside="legalModal = null" class="w-full max-w-lg rounded-2xl bg-white text-[#1A1A1A] p-6 sm:p-8 shadow-2xl">
+            <div class="flex items-center justify-between pb-3 border-b border-[#E5E7EB]">
+                <h3 class="font-serif text-xl font-bold text-[#26652E]" x-text="legalModal === 'terms' ? 'Ketentuan Penggunaan SIPP' : 'Kebijakan Privasi Data Siswa'"></h3>
+                <button @click="legalModal = null" type="button" class="p-1.5 rounded-lg text-[#787373] hover:bg-[#F5F7F5]">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
             </div>
-            <div class="flex items-center gap-6">
-                <span>Didesain untuk Bimbingan Konseling Modern</span>
+            <div class="mt-4 text-sm text-[#787373] leading-relaxed space-y-3">
+                <template x-if="legalModal === 'terms'">
+                    <p>SIPPS adalah sistem internal Bimbingan Konseling SMK PGRI Telagasari. Seluruh pengguna terdaftar wajib menjaga kerahasiaan kredensial akun dan menggunakan data pelanggaran serta pembinaan semata-mata untuk kepentingan edukatif dan pembinaan karakter siswa.</p>
+                </template>
+                <template x-if="legalModal === 'privacy'">
+                    <p>Data identitas siswa, catatan pelanggaran, sesi konseling, dan evaluasi perkembangan dilindungi dengan autentikasi terenkripsi dan tidak dipublikasikan ke halaman umum. Setiap pencatatan dan perubahan riwayat tercatat dengan identitas Guru BK penanggung jawab.</p>
+                </template>
+            </div>
+            <div class="mt-6 flex justify-end">
+                <button @click="legalModal = null" type="button" class="px-5 py-2 rounded-lg bg-[#26652E] text-white text-sm font-semibold hover:bg-[#1D4C23]">
+                    Tutup
+                </button>
             </div>
         </div>
     </div>
 </footer>
-

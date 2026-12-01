@@ -1,150 +1,74 @@
-<section id="faq" class="py-20 lg:py-28 bg-white border-t border-[#E5E7EB]" x-data="{ activeFaq: 1 }">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <!-- Section Header -->
-        <div class="text-center max-w-2xl mx-auto mb-16 space-y-4">
-            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#E9F0EA] text-xs font-bold text-[#26652E] uppercase tracking-wider">
-                Pertanyaan Umum
-            </div>
-            <h2 class="text-3xl sm:text-4xl font-extrabold text-[#1A1A1A] tracking-tight">
-                Frequently Asked Questions (FAQ)
-            </h2>
-            <p class="text-base text-[#787373]">
-                Pertanyaan seputar penggunaan platform SIPPS dan alur bimbingan konseling di SMK PGRI Telagasari.
-            </p>
-        </div>
-
-        <!-- FAQ Accordion List -->
-        <div class="space-y-4">
-            <!-- FAQ 1 -->
-            <div class="border border-[#E5E7EB] rounded-2xl overflow-hidden transition-colors duration-200"
-                 :class="activeFaq === 1 ? 'border-[#26652E]/40 bg-[#F5F7F5]/50 shadow-sm' : 'hover:border-gray-300'">
-                <button @click="activeFaq = activeFaq === 1 ? null : 1"
-                        type="button"
-                        class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 focus:outline-none">
-                    <span class="text-base sm:text-lg font-bold text-[#1A1A1A]">
-                        Bagaimana cara Guru BK masuk ke dashboard SIPPS?
-                    </span>
-                    <span class="w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition-transform duration-200"
-                          :class="activeFaq === 1 ? 'bg-[#26652E] text-white rotate-180' : 'bg-[#E9F0EA] text-[#26652E]'">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7" />
-                        </svg>
-                    </span>
-                </button>
-                <div x-show="activeFaq === 1"
-                     x-cloak
-                     x-transition:enter="transition ease-out duration-200"
-                     x-transition:enter-start="opacity-0 -translate-y-1"
-                     x-transition:enter-end="opacity-100 translate-y-0"
-                     class="px-6 pb-6 text-sm sm:text-base text-[#787373] leading-relaxed border-t border-[#E5E7EB]/60 pt-4">
-                    Guru BK dapat masuk melalui tombol <strong>Login Sekarang</strong> di sudut kanan atas halaman beranda, lalu mengisikan <em>Username</em> dan <em>Password</em> akun petugas BK resmi yang telah didaftarkan pihak sekolah.
-                </div>
+<section id="pertanyaan" class="py-20 lg:py-28 bg-[#E5ECE6]" x-data="{ activeFaq: 1 }">
+    <div class="max-w-[1320px] mx-auto px-6 lg:px-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+            <!-- Left Column: Title -->
+            <div class="lg:col-span-5">
+                <span class="text-xs font-medium tracking-[0.08em] text-[#787373] uppercase">
+                    // PERTANYAAN
+                </span>
+                <h2 class="mt-3 font-serif font-normal text-3xl sm:text-4xl lg:text-[42px] leading-[1.2] text-[#1A1A1A]">
+                    Temukan Jawaban yang Anda Butuhkan.
+                </h2>
             </div>
 
-            <!-- FAQ 2 -->
-            <div class="border border-[#E5E7EB] rounded-2xl overflow-hidden transition-colors duration-200"
-                 :class="activeFaq === 2 ? 'border-[#26652E]/40 bg-[#F5F7F5]/50 shadow-sm' : 'hover:border-gray-300'">
-                <button @click="activeFaq = activeFaq === 2 ? null : 2"
-                        type="button"
-                        class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 focus:outline-none">
-                    <span class="text-base sm:text-lg font-bold text-[#1A1A1A]">
-                        Apakah data pelanggaran yang sudah dicatat bisa dicari kembali?
-                    </span>
-                    <span class="w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition-transform duration-200"
-                          :class="activeFaq === 2 ? 'bg-[#26652E] text-white rotate-180' : 'bg-[#E9F0EA] text-[#26652E]'">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7" />
-                        </svg>
-                    </span>
-                </button>
-                <div x-show="activeFaq === 2"
-                     x-cloak
-                     x-transition:enter="transition ease-out duration-200"
-                     x-transition:enter-start="opacity-0 -translate-y-1"
-                     x-transition:enter-end="opacity-100 translate-y-0"
-                     class="px-6 pb-6 text-sm sm:text-base text-[#787373] leading-relaxed border-t border-[#E5E7EB]/60 pt-4">
-                    Sangat bisa. SIPPS menyediakan filter pencarian instan berdasarkan Nama Siswa dan Nomor Induk Siswa (NIS), serta filter rentang waktu (misalnya 30 hari terakhir) untuk kemudahan penelusuran rekam jejak kedisiplinan secara real-time.
-                </div>
-            </div>
+            <!-- Right Column: 5 Accordion Cards -->
+            <div class="lg:col-span-7 space-y-3.5">
+                @php
+                    $faqs = [
+                        [
+                            'id' => 1,
+                            'question' => 'Bagaimana cara masuk ke dashboard SIPP?',
+                            'answer' => 'Guru BK dapat masuk melalui tombol Login Sekarang di kanan atas halaman, lalu memasukkan Username dan Password akun petugas BK resmi yang telah terdaftar di sekolah.',
+                        ],
+                        [
+                            'id' => 2,
+                            'question' => 'Apakah data pelanggaran siswa dapat dicari kembali?',
+                            'answer' => 'Ya. Seluruh data pelanggaran tersimpan terpusat dan dapat dicari secara instan berdasarkan Nama Siswa, NIS, kelas, maupun filter rentang waktu (misalnya 30 hari terakhir).',
+                        ],
+                        [
+                            'id' => 3,
+                            'question' => 'Apakah riwayat pelanggaran setiap siswa dapat dilihat?',
+                            'answer' => 'Bisa. Halaman Detail Siswa menampilkan informasi lengkap dalam 4 tab terpadu: Informasi Umum, Riwayat Pelanggaran beserta akumulasi poin, Riwayat Pembinaan, dan Perkembangan Siswa.',
+                        ],
+                        [
+                            'id' => 4,
+                            'question' => 'Apakah data yang tercatat dapat digunakan untuk evaluasi?',
+                            'answer' => 'Tentu. Dashboard menyediakan grafik tren 7 hari, kategori pelanggaran terbanyak, dan distribusi per angkatan (X, XI, XII), serta mendukung ekspor rekap Excel dan PDF untuk evaluasi sekolah.',
+                        ],
+                        [
+                            'id' => 5,
+                            'question' => 'Siapa yang dapat membantu jika mengalami kendala saat menggunakan SIPP?',
+                            'answer' => 'Guru BK dapat menghubungi administrator sekolah atau tim pengembang Jasa Digital Nirwana / Tim Nirwana apabila membutuhkan bantuan akses akun, reset password, atau pengelolaan data master.',
+                        ],
+                    ];
+                @endphp
 
-            <!-- FAQ 3 -->
-            <div class="border border-[#E5E7EB] rounded-2xl overflow-hidden transition-colors duration-200"
-                 :class="activeFaq === 3 ? 'border-[#26652E]/40 bg-[#F5F7F5]/50 shadow-sm' : 'hover:border-gray-300'">
-                <button @click="activeFaq = activeFaq === 3 ? null : 3"
-                        type="button"
-                        class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 focus:outline-none">
-                    <span class="text-base sm:text-lg font-bold text-[#1A1A1A]">
-                        Apakah riwayat lengkap tiap siswa dapat dilihat secara terpadu?
-                    </span>
-                    <span class="w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition-transform duration-200"
-                          :class="activeFaq === 3 ? 'bg-[#26652E] text-white rotate-180' : 'bg-[#E9F0EA] text-[#26652E]'">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7" />
-                        </svg>
-                    </span>
-                </button>
-                <div x-show="activeFaq === 3"
-                     x-cloak
-                     x-transition:enter="transition ease-out duration-200"
-                     x-transition:enter-start="opacity-0 -translate-y-1"
-                     x-transition:enter-end="opacity-100 translate-y-0"
-                     class="px-6 pb-6 text-sm sm:text-base text-[#787373] leading-relaxed border-t border-[#E5E7EB]/60 pt-4">
-                    Ya. Di halaman Detail Siswa (`/siswa/{id}`), Guru BK dapat melihat 4 tab menyeluruh: (1) Informasi Identitas, (2) Riwayat Pelanggaran & Akumulasi Poin, (3) Riwayat Pembinaan Konseling, dan (4) Tren Evaluasi Perkembangan Karakter Siswa.
-                </div>
-            </div>
-
-            <!-- FAQ 4 -->
-            <div class="border border-[#E5E7EB] rounded-2xl overflow-hidden transition-colors duration-200"
-                 :class="activeFaq === 4 ? 'border-[#26652E]/40 bg-[#F5F7F5]/50 shadow-sm' : 'hover:border-gray-300'">
-                <button @click="activeFaq = activeFaq === 4 ? null : 4"
-                        type="button"
-                        class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 focus:outline-none">
-                    <span class="text-base sm:text-lg font-bold text-[#1A1A1A]">
-                        Apakah data di SIPPS dapat digunakan untuk evaluasi tata tertib sekolah?
-                    </span>
-                    <span class="w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition-transform duration-200"
-                          :class="activeFaq === 4 ? 'bg-[#26652E] text-white rotate-180' : 'bg-[#E9F0EA] text-[#26652E]'">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7" />
-                        </svg>
-                    </span>
-                </button>
-                <div x-show="activeFaq === 4"
-                     x-cloak
-                     x-transition:enter="transition ease-out duration-200"
-                     x-transition:enter-start="opacity-0 -translate-y-1"
-                     x-transition:enter-end="opacity-100 translate-y-0"
-                     class="px-6 pb-6 text-sm sm:text-base text-[#787373] leading-relaxed border-t border-[#E5E7EB]/60 pt-4">
-                    Pasti. Dashboard menyajikan analitik visual berbasis data riil berupa grafik garis tren 7 hari, grafik horizontal kategori pelanggaran tertinggi, serta diagram batang per angkatan (X/XI/XII) sebagai rujukan Kepala Sekolah dan tim kesiswaan dalam mengevaluasi tata tertib.
-                </div>
-            </div>
-
-            <!-- FAQ 5 -->
-            <div class="border border-[#E5E7EB] rounded-2xl overflow-hidden transition-colors duration-200"
-                 :class="activeFaq === 5 ? 'border-[#26652E]/40 bg-[#F5F7F5]/50 shadow-sm' : 'hover:border-gray-300'">
-                <button @click="activeFaq = activeFaq === 5 ? null : 5"
-                        type="button"
-                        class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 focus:outline-none">
-                    <span class="text-base sm:text-lg font-bold text-[#1A1A1A]">
-                        Siapa yang membantu jika Guru BK mengalami kendala teknis?
-                    </span>
-                    <span class="w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition-transform duration-200"
-                          :class="activeFaq === 5 ? 'bg-[#26652E] text-white rotate-180' : 'bg-[#E9F0EA] text-[#26652E]'">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7" />
-                        </svg>
-                    </span>
-                </button>
-                <div x-show="activeFaq === 5"
-                     x-cloak
-                     x-transition:enter="transition ease-out duration-200"
-                     x-transition:enter-start="opacity-0 -translate-y-1"
-                     x-transition:enter-end="opacity-100 translate-y-0"
-                     class="px-6 pb-6 text-sm sm:text-base text-[#787373] leading-relaxed border-t border-[#E5E7EB]/60 pt-4">
-                    Pengguna dapat menghubungi tim pengembang sistem (<strong>Tim Nirwana</strong>) atau unit IT internal SMK PGRI Telagasari untuk bantuan reset kata sandi, panduan impor Excel, maupun penyesuaian master data sekolah.
-                </div>
+                @foreach($faqs as $faq)
+                    <div class="bg-white rounded-xl border border-[#DCE5DD] overflow-hidden shadow-xs transition-all duration-200">
+                        <button @click="activeFaq = activeFaq === {{ $faq['id'] }} ? null : {{ $faq['id'] }}"
+                                type="button"
+                                class="w-full px-6 py-4.5 text-left flex items-center justify-between gap-4 focus:outline-none">
+                            <span class="text-sm sm:text-base font-medium text-[#1A1A1A]">
+                                {{ $faq['question'] }}
+                            </span>
+                            <span class="w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition-all duration-200"
+                                  :class="activeFaq === {{ $faq['id'] }} ? 'bg-[#26652E] text-white' : 'bg-[#BCCFBE] text-[#4B5563] rotate-180'">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M5 15l7-7 7 7" />
+                                </svg>
+                            </span>
+                        </button>
+                        <div x-show="activeFaq === {{ $faq['id'] }}"
+                             x-cloak
+                             x-transition:enter="transition ease-out duration-200"
+                             x-transition:enter-start="opacity-0 -translate-y-1"
+                             x-transition:enter-end="opacity-100 translate-y-0"
+                             class="px-6 pb-5 text-xs sm:text-sm text-[#787373] leading-relaxed">
+                            {{ $faq['answer'] }}
+                        </div>
+                    </div>
+                @endforeach
             </div>
         </div>
     </div>
 </section>
-

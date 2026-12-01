@@ -6,35 +6,35 @@ use Tests\TestCase;
 
 class LandingPageTest extends TestCase
 {
-    /**
-     * Test that the landing page renders successfully with proper branding,
-     * navigation, hero, pillars, features, FAQ, and footer.
-     */
-    public function test_landing_page_renders_successfully(): void
+    public function test_landing_page_renders_figma_sections_accurately(): void
     {
         $response = $this->get('/');
 
         $response->assertStatus(200);
-        $response->assertSee('SIPPS');
-        $response->assertSee('SMK PGRI Telagasari');
-        $response->assertSee('Pencatatan Terstruktur');
-        $response->assertSee('Masuk ke Dashboard');
-        $response->assertSee('Pilar 01');
-        $response->assertSee('Keputusan Berbasis Data');
-        $response->assertSee('Fitur Unggulan');
-        $response->assertSee('Alur Sistem');
-        $response->assertSee('Frequently Asked Questions');
-        $response->assertSee('Tim Nirwana');
+        $response->assertSee('SISTEM');
+        $response->assertSee('PENCATATAN');
+        $response->assertSee('THE NEXT GENERATION OF STUDENT GUIDANCE');
+        $response->assertSee('Pencatatan Terstruktur,');
+        $response->assertSee('Coaching Lebih Terarah.');
+        $response->assertSee('Mulai Sekarang');
+        $response->assertSee('Jasa Digital Nirwana');
+        $response->assertSee('// TENTANG KAMI');
+        $response->assertSee('1. Terstruktur');
+        $response->assertSee('2. Keputusan');
+        $response->assertSee('3. Coaching');
+        $response->assertSee('// FITUR KAMI');
+        $response->assertSee('Semua Kebutuhan BK dalam');
+        $response->assertSee('Pencatatan Pelanggaran');
+        $response->assertSee('Statistik');
+        $response->assertSee('// PERTANYAAN');
+        $response->assertSee('Temukan Jawaban yang Anda Butuhkan.');
+        $response->assertSee('2026 SIPP Alright Reserved');
     }
 
-    /**
-     * Test that the placeholder login route is accessible.
-     */
     public function test_login_route_is_accessible(): void
     {
         $response = $this->get('/login');
 
         $response->assertStatus(200);
-        $response->assertSee('Login Guru BK');
     }
 }

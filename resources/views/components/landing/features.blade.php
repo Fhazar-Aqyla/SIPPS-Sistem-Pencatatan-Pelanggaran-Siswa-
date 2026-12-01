@@ -1,212 +1,232 @@
-<section id="fitur" class="py-20 lg:py-28 bg-[#F5F7F5] relative">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<section id="fitur" class="py-20 lg:py-24 bg-[#FED000]">
+    <div class="max-w-[1320px] mx-auto px-6 lg:px-10">
         <!-- Section Header -->
-        <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
-            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#E9F0EA] text-xs font-bold text-[#26652E] uppercase tracking-wider">
-                Fitur Unggulan
-            </div>
-            <h2 class="text-3xl sm:text-4xl font-extrabold text-[#1A1A1A] tracking-tight">
-                Dirancang Khusus untuk Alur Kerja Guru BK
+        <div class="text-center max-w-2xl mx-auto">
+            <span class="text-xs font-medium tracking-[0.08em] text-[#1A1A1A]/75 uppercase">
+                // FITUR KAMI
+            </span>
+            <h2 class="mt-2 font-serif font-normal text-3xl sm:text-4xl lg:text-[42px] leading-[1.18] text-[#1A1A1A]">
+                Semua Kebutuhan BK dalam<br class="hidden sm:block"> Satu Sistem
             </h2>
-            <p class="text-base sm:text-lg text-[#787373] leading-relaxed">
-                Setiap modul dirancang sesuai dengan ritme kerja riil Guru BK di sekolah, mulai dari pencatatan instan di lapangan hingga pembuatan surat panggilan wali murid.
-            </p>
         </div>
 
-        <!-- Feature Cards Grid (5 Core Features) -->
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            <!-- Feature 1: Pencatatan Pelanggaran -->
-            <div class="bg-white rounded-2xl p-8 border border-[#E5E7EB] hover:border-[#26652E]/30 hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
+        <!-- Top Bento Row: 3 Cards -->
+        <div class="mt-12 grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- Card 1: Pencatatan Pelanggaran -->
+            <div class="bg-white rounded-2xl p-6 flex flex-col justify-between min-h-[380px] shadow-sm">
                 <div>
-                    <div class="w-12 h-12 rounded-xl bg-[#DCFCE7] text-[#166534] flex items-center justify-center mb-6">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
-                        </svg>
-                    </div>
-                    <div class="flex items-center gap-2 mb-2">
-                        <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#DCFCE7] text-[#166534]">Snapshot Poin</span>
-                        <span class="text-xs text-[#787373]">Cepat & Akurat</span>
-                    </div>
-                    <h3 class="text-xl font-bold text-[#1A1A1A] mb-3">Pencatatan Pelanggaran</h3>
-                    <p class="text-sm text-[#787373] leading-relaxed">
-                        Input pelanggaran siswa dengan pencarian instan nama/NIS. Nilai poin otomatis terkunci (*snapshot*) dari master data, mencegah ketidaksinkronan data historis.
+                    <h3 class="text-lg font-bold text-[#1A1A1A]">Pencatatan Pelanggaran</h3>
+                    <p class="mt-1.5 text-xs text-[#787373] leading-relaxed">
+                        Mencatat dan mengelola data pelanggaran siswa secara terstruktur, lengkap dengan riwayat pelanggarannya.
                     </p>
                 </div>
-                <div class="mt-6 pt-4 border-t border-[#E5E7EB] flex items-center justify-between text-xs font-semibold text-[#26652E]">
-                    <span>Filter 30 Hari Terakhir</span>
-                    <span class="font-mono text-[#166534]">5 / 10 / 20 Poin</span>
+
+                <!-- Mini UI Preview -->
+                <div class="mt-5 rounded-2xl bg-[#F5F7F5] border border-[#E5E7EB]/80 p-4 space-y-2.5">
+                    <div class="flex items-center justify-between text-[11px] font-semibold text-[#787373] pb-1.5 border-b border-[#E5E7EB]">
+                        <span>Catatan Pelanggaran Terbaru</span>
+                        <span class="px-2 py-0.5 rounded-full bg-[#E9F0EA] text-[#26652E] text-[10px]">Snapshot Poin</span>
+                    </div>
+                    <div class="flex items-center justify-between bg-white rounded-xl px-3 py-2.5 border border-[#E5E7EB]/60">
+                        <div>
+                            <div class="text-xs font-semibold text-[#1A1A1A]">Ahmad Rizky — XI RPL 1</div>
+                            <div class="text-[11px] text-[#787373]">Keterlambatan masuk kelas</div>
+                        </div>
+                        <span class="px-2.5 py-0.5 rounded-md bg-[#DCFCE7] text-[#166534] text-xs font-bold">5</span>
+                    </div>
+                    <div class="flex items-center justify-between bg-white rounded-xl px-3 py-2.5 border border-[#E5E7EB]/60">
+                        <div>
+                            <div class="text-xs font-semibold text-[#1A1A1A]">Dina Lestari — X TKJ 1</div>
+                            <div class="text-[11px] text-[#787373]">Atribut seragam tidak lengkap</div>
+                        </div>
+                        <span class="px-2.5 py-0.5 rounded-md bg-[#FEF3C7] text-[#92400E] text-xs font-bold">10</span>
+                    </div>
+                    <div class="flex items-center justify-between bg-white rounded-xl px-3 py-2.5 border border-[#E5E7EB]/60">
+                        <div>
+                            <div class="text-xs font-semibold text-[#1A1A1A]">Rizwan Pratama — XII TKR 2</div>
+                            <div class="text-[11px] text-[#787373]">Meninggalkan jam pelajaran</div>
+                        </div>
+                        <span class="px-2.5 py-0.5 rounded-md bg-[#FEE2E2] text-[#DC2626] text-xs font-bold">20</span>
+                    </div>
                 </div>
             </div>
 
-            <!-- Feature 2: Profil 360 Siswa -->
-            <div class="bg-white rounded-2xl p-8 border border-[#E5E7EB] hover:border-[#26652E]/30 hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
+            <!-- Card 2: Laporan -->
+            <div class="bg-white rounded-2xl p-6 flex flex-col justify-between min-h-[380px] shadow-sm">
                 <div>
-                    <div class="w-12 h-12 rounded-xl bg-[#FEF3C7] text-[#92400E] flex items-center justify-center mb-6">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
-                        </svg>
-                    </div>
-                    <div class="flex items-center gap-2 mb-2">
-                        <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#FEF3C7] text-[#92400E]">4 Tab Terpadu</span>
-                        <span class="text-xs text-[#787373]">Riwayat Lengkap</span>
-                    </div>
-                    <h3 class="text-xl font-bold text-[#1A1A1A] mb-3">Profil Terpadu 360° Siswa</h3>
-                    <p class="text-sm text-[#787373] leading-relaxed">
-                        Halaman profil siswa mendalam dengan 4 tab navigasi: Informasi Pribadi, Riwayat Pelanggaran, Riwayat Pembinaan Konseling, dan Evaluasi Perkembangan Sikap.
+                    <h3 class="text-lg font-bold text-[#1A1A1A]">Laporan</h3>
+                    <p class="mt-1.5 text-xs text-[#787373] leading-relaxed">
+                        Menyajikan laporan pelanggaran siswa secara terstruktur untuk memudahkan Guru BK dalam mengevaluasi.
                     </p>
                 </div>
-                <div class="mt-6 pt-4 border-t border-[#E5E7EB] flex items-center justify-between text-xs font-semibold text-[#26652E]">
-                    <span>Impor Data Excel Massal</span>
-                    <span class="text-[#787373]">10 Data / Halaman</span>
+
+                <!-- Mini UI Preview -->
+                <div class="mt-5 rounded-2xl bg-[#F5F7F5] border border-[#E5E7EB]/80 p-4 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-[11px] font-semibold text-[#787373]">Rekapitulasi & Surat Resmi</span>
+                        <span class="px-2.5 py-0.5 rounded-full bg-[#DCFCE7] text-[#166534] text-[10px] font-semibold">Siap Cetak</span>
+                    </div>
+                    <div class="bg-white rounded-xl p-3.5 border border-[#E5E7EB]/70 space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold text-[#1A1A1A]">Rekap Pelanggaran Bulanan</span>
+                            <span class="px-2 py-0.5 rounded bg-[#E9F0EA] text-[#26652E] text-[10px] font-bold">.XLSX</span>
+                        </div>
+                        <div class="h-1.5 w-full bg-[#E9F0EA] rounded-full overflow-hidden">
+                            <div class="h-full w-4/5 bg-[#26652E] rounded-full"></div>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-xl p-3.5 border border-[#E5E7EB]/70 space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold text-[#1A1A1A]">Surat Panggilan Wali Murid</span>
+                            <span class="px-2 py-0.5 rounded bg-[#FEE2E2] text-[#DC2626] text-[10px] font-bold">.PDF</span>
+                        </div>
+                        <div class="text-[11px] text-[#787373]">Kop resmi SMK PGRI Telagasari terintegrasi</div>
+                    </div>
                 </div>
             </div>
 
-            <!-- Feature 3: Pembinaan & Tindak Lanjut -->
-            <div class="bg-white rounded-2xl p-8 border border-[#E5E7EB] hover:border-[#26652E]/30 hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
+            <!-- Card 3: Statistik (Exact Design Match) -->
+            <div class="bg-white rounded-2xl p-6 flex flex-col justify-between min-h-[380px] shadow-sm"
+                 x-data="{
+                    periode: '7 Hari Terakhir',
+                    open: false,
+                    data: {
+                        '7 Hari Terakhir': [
+                            { label: 'Ketidakhadiran', count: 38, width: '78%', color: 'bg-[#FED000]' },
+                            { label: 'Keterlambatan', count: 29, width: '58%', color: 'bg-[#26652E]' },
+                            { label: 'Ketertiban', count: 25, width: '50%', color: 'bg-[#FED000]' },
+                            { label: 'Atribut', count: 46, width: '92%', color: 'bg-[#26652E]' },
+                            { label: 'Lainnya', count: 12, width: '28%', color: 'bg-[#FED000]' }
+                        ],
+                        '30 Hari Terakhir': [
+                            { label: 'Ketidakhadiran', count: 94, width: '82%', color: 'bg-[#FED000]' },
+                            { label: 'Keterlambatan', count: 78, width: '68%', color: 'bg-[#26652E]' },
+                            { label: 'Ketertiban', count: 61, width: '54%', color: 'bg-[#FED000]' },
+                            { label: 'Atribut', count: 112, width: '96%', color: 'bg-[#26652E]' },
+                            { label: 'Lainnya', count: 31, width: '30%', color: 'bg-[#FED000]' }
+                        ]
+                    }
+                 }">
                 <div>
-                    <div class="w-12 h-12 rounded-xl bg-[#E9F0EA] text-[#26652E] flex items-center justify-center mb-6">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
-                        </svg>
-                    </div>
-                    <div class="flex items-center gap-2 mb-2">
-                        <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#DCFCE7] text-[#166534]">Restoratif</span>
-                        <span class="text-xs text-[#787373]">Solutif</span>
-                    </div>
-                    <h3 class="text-xl font-bold text-[#1A1A1A] mb-3">Pembinaan & Tindak Lanjut</h3>
-                    <p class="text-sm text-[#787373] leading-relaxed">
-                        Kelola sesi bimbingan konseling dengan status 'Selesai' atau 'Tindak Lanjut'. Monitor komitmen siswa dan catat kesepakatan pemulihan perilaku secara jelas.
+                    <h3 class="text-lg font-bold text-[#1A1A1A]">Statistik</h3>
+                    <p class="mt-1.5 text-xs text-[#787373] leading-relaxed">
+                        Menampilkan statistik pelanggaran siswa melalui visualisasi data yang informatif dan mudah dipahami.
                     </p>
                 </div>
-                <div class="mt-6 pt-4 border-t border-[#E5E7EB] flex items-center justify-between text-xs font-semibold text-[#26652E]">
-                    <span>Target Batas Waktu</span>
-                    <span class="text-[#787373]">Notifikasi Kasus Berjalan</span>
-                </div>
-            </div>
 
-            <!-- Feature 4: Dashboard & Analitik Tren -->
-            <div class="bg-white rounded-2xl p-8 border border-[#E5E7EB] hover:border-[#26652E]/30 hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
-                <div>
-                    <div class="w-12 h-12 rounded-xl bg-[#DCFCE7] text-[#166534] flex items-center justify-center mb-6">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z" />
-                        </svg>
+                <!-- Inner Statistik Card -->
+                <div class="mt-5 rounded-2xl bg-[#F7F9F7] border border-[#E5E7EB]/80 p-4">
+                    <!-- Period Dropdown Pill -->
+                    <div class="flex justify-center mb-4 relative">
+                        <button @click="open = !open"
+                                type="button"
+                                class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#E9F0EA] text-[11px] font-semibold text-[#26652E] hover:bg-[#DEE8E0] transition-colors">
+                            <span x-text="'Periode: ' + periode"></span>
+                            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                            </svg>
+                        </button>
+                        <div x-show="open"
+                             x-cloak
+                             @click.outside="open = false"
+                             class="absolute top-8 z-10 w-44 rounded-xl bg-white border border-[#E5E7EB] shadow-lg py-1 text-xs">
+                            <button @click="periode = '7 Hari Terakhir'; open = false" type="button" class="w-full text-left px-3 py-1.5 hover:bg-[#E9F0EA] text-[#1A1A1A]">7 Hari Terakhir</button>
+                            <button @click="periode = '30 Hari Terakhir'; open = false" type="button" class="w-full text-left px-3 py-1.5 hover:bg-[#E9F0EA] text-[#1A1A1A]">30 Hari Terakhir</button>
+                        </div>
                     </div>
-                    <div class="flex items-center gap-2 mb-2">
-                        <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#E9F0EA] text-[#26652E]">Interaktif</span>
-                        <span class="text-xs text-[#787373]">Chart.js</span>
-                    </div>
-                    <h3 class="text-xl font-bold text-[#1A1A1A] mb-3">Statistik & Analitik Real-time</h3>
-                    <p class="text-sm text-[#787373] leading-relaxed">
-                        Grafik tren 7 hari, bar chart pelanggaran terbanyak per kategori, dan perbandingan antar jenjang kelas (X, XI, XII) untuk evaluasi kebijakan sekolah.
-                    </p>
-                </div>
-                <div class="mt-6 pt-4 border-t border-[#E5E7EB] flex items-center justify-between text-xs font-semibold text-[#26652E]">
-                    <span>Metrik Hari Ini</span>
-                    <span class="text-[#787373]">Live Feed Aktivitas</span>
-                </div>
-            </div>
 
-            <!-- Feature 5: Ekspor Laporan & Surat Pemanggilan -->
-            <div class="bg-white rounded-2xl p-8 border border-[#E5E7EB] hover:border-[#26652E]/30 hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
-                <div>
-                    <div class="w-12 h-12 rounded-xl bg-[#FEF3C7] text-[#92400E] flex items-center justify-center mb-6">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                        </svg>
+                    <!-- Horizontal Bar Chart List -->
+                    <div class="space-y-3">
+                        <template x-for="item in data[periode]" :key="item.label">
+                            <div class="grid grid-cols-12 items-center gap-2">
+                                <span class="col-span-4 text-[11px] font-semibold text-[#1A1A1A] truncate" x-text="item.label"></span>
+                                <div class="col-span-7 h-5 rounded-lg bg-[#EAEEEC] overflow-hidden">
+                                    <div class="h-full rounded-lg transition-all duration-300" :class="item.color" :style="'width:' + item.width"></div>
+                                </div>
+                                <span class="col-span-1 text-right text-[11px] font-semibold text-[#26652E]" x-text="item.count"></span>
+                            </div>
+                        </template>
                     </div>
-                    <div class="flex items-center gap-2 mb-2">
-                        <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#FEF3C7] text-[#92400E]">Excel & PDF</span>
-                        <span class="text-xs text-[#787373]">Format Resmi</span>
-                    </div>
-                    <h3 class="text-xl font-bold text-[#1A1A1A] mb-3">Ekspor Laporan & Surat Panggilan</h3>
-                    <p class="text-sm text-[#787373] leading-relaxed">
-                        Cetak surat pemanggilan orang tua/wali murid resmi berformat PDF dengan kop SMK PGRI Telagasari serta ekspor rekapitulasi data pelanggaran ke file Excel (.xlsx).
-                    </p>
-                </div>
-                <div class="mt-6 pt-4 border-t border-[#E5E7EB] flex items-center justify-between text-xs font-semibold text-[#26652E]">
-                    <span>Sekali Klik Ekspor</span>
-                    <span class="text-[#787373]">Kop Surat Terintegrasi</span>
-                </div>
-            </div>
 
-            <!-- Feature 6: Master Tata Tertib & Poin -->
-            <div class="bg-white rounded-2xl p-8 border border-[#E5E7EB] hover:border-[#26652E]/30 hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
-                <div>
-                    <div class="w-12 h-12 rounded-xl bg-[#E9F0EA] text-[#26652E] flex items-center justify-center mb-6">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                        </svg>
+                    <!-- Link -->
+                    <div class="mt-4 pt-2 flex items-center gap-1.5">
+                        <a href="{{ route('login') }}" class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#26652E] hover:underline">
+                            <span>Lihat Semua Kategori</span>
+                            <img src="{{ asset('images/landing/01-landing-page-icon-01.svg') }}" alt="" class="w-2 h-2.5 rotate-180" />
+                        </a>
                     </div>
-                    <div class="flex items-center gap-2 mb-2">
-                        <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#DCFCE7] text-[#166534]">Kustomisasi</span>
-                        <span class="text-xs text-[#787373]">Terkontrol</span>
-                    </div>
-                    <h3 class="text-xl font-bold text-[#1A1A1A] mb-3">Master Kategori & Data Kelas</h3>
-                    <p class="text-sm text-[#787373] leading-relaxed">
-                        Fleksibilitas mengatur kategori tata tertib sekolah, penyesuaian bobot poin sanksi, dan pengelolaan rombel kelas secara dinamis sesuai tahun ajaran berjalan.
-                    </p>
-                </div>
-                <div class="mt-6 pt-4 border-t border-[#E5E7EB] flex items-center justify-between text-xs font-semibold text-[#26652E]">
-                    <span>Manajemen Fleksibel</span>
-                    <span class="text-[#787373]">Tingkat X, XI, XII</span>
                 </div>
             </div>
         </div>
 
-        <!-- Interactive Workflow Banner (Alur Sistem) -->
-        <div id="alur" class="mt-20 bg-white rounded-3xl p-8 sm:p-12 border border-[#E5E7EB] shadow-xl">
-            <div class="max-w-2xl mb-10">
-                <span class="text-xs font-bold text-[#26652E] uppercase tracking-wider bg-[#E9F0EA] px-3 py-1 rounded-full">
-                    Alur Sistem
-                </span>
-                <h3 class="text-2xl sm:text-3xl font-extrabold text-[#1A1A1A] mt-3">
-                    Bagaimana SIPPS Bekerja di SMK PGRI Telagasari?
-                </h3>
-                <p class="text-sm sm:text-base text-[#787373] mt-2">
-                    Empat langkah sederhana dari kejadian di lapangan menuju pemulihan karakter siswa yang terukur.
-                </p>
+        <!-- Bottom Bento Row: 2 Wide Cards -->
+        <div class="mt-6 grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- Card 4: Coaching -->
+            <div class="bg-white rounded-2xl p-6 flex flex-col justify-between min-h-[320px] shadow-sm">
+                <div>
+                    <h3 class="text-lg font-bold text-[#1A1A1A]">Coaching</h3>
+                    <p class="mt-1.5 text-xs text-[#787373] leading-relaxed max-w-lg">
+                        Mendokumentasikan proses coaching yang diberikan kepada siswa secara terstruktur. Membantu Guru BK mencatat hasil coaching serta tindak lanjut yang diperlukan untuk setiap siswa.
+                    </p>
+                </div>
+
+                <!-- Mini UI Preview -->
+                <div class="mt-5 rounded-2xl bg-[#F5F7F5] border border-[#E5E7EB]/80 p-4 grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div class="bg-white rounded-xl p-3.5 border border-[#E5E7EB]/70">
+                        <div class="text-[11px] text-[#787373]">Total Pembinaan</div>
+                        <div class="font-serif text-2xl font-bold text-[#26652E] mt-1">120</div>
+                        <span class="inline-block mt-1.5 px-2 py-0.5 rounded-full bg-[#DCFCE7] text-[#166534] text-[10px] font-semibold">116 Selesai</span>
+                    </div>
+                    <div class="sm:col-span-2 bg-white rounded-xl p-3.5 border border-[#E5E7EB]/70 flex flex-col justify-between">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-xs font-bold text-[#1A1A1A]">Sesi Konseling & Tindak Lanjut</span>
+                            <span class="px-2.5 py-0.5 rounded-full bg-[#FEF3C7] text-[#92400E] text-[10px] font-semibold">Dalam Proses</span>
+                        </div>
+                        <p class="text-[11px] text-[#787373] mt-2 leading-relaxed">
+                            "Pemantauan kedisiplinan jam masuk selama 1 minggu bersama Wali Kelas XI RPL 1."
+                        </p>
+                    </div>
+                </div>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 relative">
-                <!-- Step 1 -->
-                <div class="relative bg-[#F5F7F5] rounded-2xl p-6 border border-[#E5E7EB]">
-                    <div class="text-3xl font-black text-[#26652E]/30 mb-2">01</div>
-                    <h4 class="text-base font-bold text-[#1A1A1A] mb-2">Pencatatan Kejadian</h4>
-                    <p class="text-xs text-[#787373] leading-relaxed">
-                        Guru BK menginput pelanggaran siswa, memilih kategori tata tertib, dan poin otomatis dihitung.
+            <!-- Card 5: Growth -->
+            <div class="bg-white rounded-2xl p-6 flex flex-col justify-between min-h-[320px] shadow-sm">
+                <div>
+                    <h3 class="text-lg font-bold text-[#1A1A1A]">Growth</h3>
+                    <p class="mt-1.5 text-xs text-[#787373] leading-relaxed max-w-lg">
+                        Memantau perkembangan siswa setelah menjalani proses coaching secara berkelanjutan. Membantu Guru BK melihat perubahan perilaku dan kedisiplinan siswa sebagai bagian dari evaluasi coaching.
                     </p>
                 </div>
 
-                <!-- Step 2 -->
-                <div class="relative bg-[#F5F7F5] rounded-2xl p-6 border border-[#E5E7EB]">
-                    <div class="text-3xl font-black text-[#FED000] mb-2">02</div>
-                    <h4 class="text-base font-bold text-[#1A1A1A] mb-2">Agregasi Profil Siswa</h4>
-                    <p class="text-xs text-[#787373] leading-relaxed">
-                        Sistem mengupdate total poin siswa dan menampilkan status (Aktif / Perhatian / Pemanggilan).
-                    </p>
-                </div>
-
-                <!-- Step 3 -->
-                <div class="relative bg-[#F5F7F5] rounded-2xl p-6 border border-[#E5E7EB]">
-                    <div class="text-3xl font-black text-[#26652E]/30 mb-2">03</div>
-                    <h4 class="text-base font-bold text-[#1A1A1A] mb-2">Sesi Konseling & Coaching</h4>
-                    <p class="text-xs text-[#787373] leading-relaxed">
-                        Guru BK menyelenggarakan sesi pembinaan dan merumuskan rencana tindak lanjut perbaikan sikap.
-                    </p>
-                </div>
-
-                <!-- Step 4 -->
-                <div class="relative bg-[#F5F7F5] rounded-2xl p-6 border border-[#E5E7EB]">
-                    <div class="text-3xl font-black text-[#26652E] mb-2">04</div>
-                    <h4 class="text-base font-bold text-[#1A1A1A] mb-2">Evaluasi Perkembangan</h4>
-                    <p class="text-xs text-[#787373] leading-relaxed">
-                        Perkembangan karakter dipantau berkala hingga status evaluasi mencapai kategori 'Membaik'.
-                    </p>
+                <!-- Mini UI Preview -->
+                <div class="mt-5 rounded-2xl bg-[#F5F7F5] border border-[#E5E7EB]/80 p-4">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-bold text-[#1A1A1A]">Tren Pemulihan Karakter Siswa</span>
+                        <div class="flex items-center gap-3 text-[10px] font-semibold">
+                            <span class="inline-flex items-center gap-1 text-[#166534]">
+                                <span class="w-2 h-2 rounded-full bg-[#16A34A]"></span> Membaik
+                            </span>
+                            <span class="inline-flex items-center gap-1 text-[#DC2626]">
+                                <span class="w-2 h-2 rounded-full bg-[#DC2626]"></span> Perhatian
+                            </span>
+                        </div>
+                    </div>
+                    <svg viewBox="0 0 400 72" class="w-full h-16 overflow-visible">
+                        <defs>
+                            <linearGradient id="landingGrowthGrad" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#26652E" stop-opacity="0.28"/>
+                                <stop offset="100%" stop-color="#26652E" stop-opacity="0.02"/>
+                            </linearGradient>
+                        </defs>
+                        <path d="M8,16 C65,14 95,46 155,44 C215,42 255,56 320,58 C355,59 375,56 392,54 L392,68 L8,68 Z" fill="url(#landingGrowthGrad)"/>
+                        <path d="M8,16 C65,14 95,46 155,44 C215,42 255,56 320,58 C355,59 375,56 392,54" fill="none" stroke="#26652E" stroke-width="2.5" stroke-linecap="round"/>
+                        <circle cx="8" cy="16" r="3.5" fill="#DC2626"/>
+                        <circle cx="155" cy="44" r="3.5" fill="#16A34A"/>
+                        <circle cx="320" cy="58" r="3.5" fill="#16A34A"/>
+                        <circle cx="392" cy="54" r="3.5" fill="#FED000"/>
+                    </svg>
                 </div>
             </div>
         </div>
     </div>
 </section>
-

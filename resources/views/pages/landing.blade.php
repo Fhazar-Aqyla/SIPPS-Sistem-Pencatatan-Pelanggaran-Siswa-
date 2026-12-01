@@ -3,20 +3,20 @@
 @section('title', 'SIPPS — Sistem Pencatatan Pelanggaran Siswa | SMK PGRI Telagasari')
 
 @section('content')
-    <!-- Top Navigation Bar -->
+    <!-- Hero Section with Integrated Top Navbar -->
+    @include('components.landing.hero')
+
+    <!-- Secondary Sticky Navigation Bar -->
     @include('components.landing.navbar')
 
     <main class="flex-1">
-        <!-- Hero Section -->
-        @include('components.landing.hero')
-
-        <!-- Tentang Kami (3 Pilar) -->
+        <!-- // TENTANG KAMI -->
         @include('components.landing.about')
 
-        <!-- Fitur Unggulan & Alur Sistem -->
+        <!-- // FITUR KAMI -->
         @include('components.landing.features')
 
-        <!-- FAQ Accordion -->
+        <!-- // PERTANYAAN -->
         @include('components.landing.faq')
     </main>
 
