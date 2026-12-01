@@ -78,6 +78,10 @@
                 </div>
 
                 <div class="flex flex-wrap items-center gap-2.5">
+                    <a href="{{ route('siswa.rekap-pdf', $siswa) }}"
+                       class="inline-flex items-center gap-2 h-10 px-4 rounded-full bg-[#EFF3EF] hover:bg-[#DEE8E0] border border-[#DCE5DD] text-[#26652E] text-xs font-semibold transition-colors">
+                        <span>Cetak Rekap PDF</span>
+                    </a>
                     <button @click="openEditSiswa = true"
                             type="button"
                             class="inline-flex items-center gap-2 h-10 px-4 rounded-full bg-[#EFF3EF] hover:bg-[#DEE8E0] border border-[#DCE5DD] text-[#26652E] text-xs font-semibold transition-colors cursor-pointer">
@@ -105,12 +109,17 @@
         </div>
 
         <!-- 3 Summary Stat Cards -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-7">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-5">
             <div class="rounded-3xl bg-[#FEF3C7] border border-[#FDE68A] p-6 flex flex-col justify-between min-h-[160px]">
-                <div class="w-11 h-11 rounded-full bg-white text-[#1A1A1A] flex items-center justify-center">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
-                    </svg>
+                <div class="flex items-center justify-between">
+                    <div class="w-11 h-11 rounded-full bg-white text-[#1A1A1A] flex items-center justify-center">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                        </svg>
+                    </div>
+                    <span class="px-3 py-1 rounded-full text-[11px] font-bold {{ $siswa->tingkat_disiplin['badge_class'] }}">
+                        {{ $siswa->tingkat_disiplin['tier'] }} &bull; {{ $siswa->tingkat_disiplin['label'] }}
+                    </span>
                 </div>
                 <div class="mt-4">
                     <div class="font-serif font-bold text-4xl text-[#92400E]">{{ $siswa->total_poin }}</div>
@@ -142,6 +151,18 @@
                 </div>
             </div>
         </div>
+
+        <!-- PRD Disciplinary Threshold Recommendation Banner -->
+        @if($siswa->total_poin > 0)
+            <div class="mb-6 rounded-2xl bg-white border border-[#DCE5DD] px-5 py-3.5 flex flex-wrap items-center justify-between gap-3 text-xs">
+                <div class="flex items-center gap-2.5">
+                    <span class="px-3 py-1 rounded-full font-bold {{ $siswa->tingkat_disiplin['badge_class'] }}">
+                        {{ $siswa->tingkat_disiplin['tier'] }}: {{ $siswa->tingkat_disiplin['label'] }}
+                    </span>
+                    <span class="text-[#1A1A1A] font-medium">Rekomendasi BK: {{ $siswa->tingkat_disiplin['rekomendasi'] }}</span>
+                </div>
+            </div>
+        @endif
 
         <!-- 4-Tab Card -->
         <div class="bg-white rounded-3xl border border-[#DCE5DD] overflow-hidden shadow-xs">

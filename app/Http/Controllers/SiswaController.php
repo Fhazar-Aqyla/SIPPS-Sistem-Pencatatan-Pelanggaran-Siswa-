@@ -7,8 +7,10 @@ use App\Http\Requests\UpdateSiswaRequest;
 use App\Models\KategoriPelanggaran;
 use App\Models\Kelas;
 use App\Models\Siswa;
+use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 use Illuminate\Support\Carbon;
 use Illuminate\View\View;
 
@@ -21,7 +23,7 @@ class SiswaController extends Controller
         $sort = $request->query('sort', 'nama');
         $direction = $request->query('direction', 'asc') === 'desc' ? 'desc' : 'asc';
 
-        $allowedSorts = ['nama', 'nis', 'jenis_kelamin', 'status'];
+        $allowedSorts = ['nama', 'nis', 'jenis_kelamin', 'status', 'kelas_id'];
         if (! in_array($sort, $allowedSorts, true)) {
             $sort = 'nama';
         }
@@ -36,7 +38,11 @@ class SiswaController extends Controller
                 });
             })
             ->when($kelasFilter, fn ($query) => $query->where('kelas_id', $kelasFilter))
-            ->orderBy($sort, $direction)
+            ->when($sort === 'kelas_id', function ($query) use ($direction) {
+                $query->leftJoin('kelas', 'siswa.kelas_id', '=', 'kelas.id')
+                    ->select('siswa.*')
+                    ->orderBy('kelas.nama_kelas', $direction);
+            }, fn ($query) => $query->orderBy($sort, $direction))
             ->paginate(10)
             ->withQueryString();
 
@@ -127,5 +133,20 @@ class SiswaController extends Controller
 
         return redirect()->route('siswa.index')
             ->with('success', 'Data siswa berhasil diarsipkan.');
+    }
+
+    public function exportPdf(Siswa $siswa): Response
+    {
+        $siswa->load([
+            'kelas',
+            'pelanggaran' => fn ($q) => $q->with('kategori')->latest('tanggal_kejadian'),
+            'pembinaan' => fn ($q) => $q->with('pembina')->latest('tanggal_pembinaan'),
+        ]);
+
+        $pdf = Pdf::loadView('reports.siswa-rekap-pdf', [
+            'siswa' => $siswa,
+        ])->setPaper('a4', 'portrait');
+
+        return $pdf->download("rekap-disiplin-{$siswa->nis}.pdf");
     }
 }

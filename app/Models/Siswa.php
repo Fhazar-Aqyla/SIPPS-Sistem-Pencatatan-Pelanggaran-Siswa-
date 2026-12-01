@@ -29,33 +29,21 @@ class Siswa extends Model
         'status',
     ];
 
-    /**
-     * Class of the student.
-     */
     public function kelas(): BelongsTo
     {
         return $this->belongsTo(Kelas::class, 'kelas_id');
     }
 
-    /**
-     * Violations recorded for the student.
-     */
     public function pelanggaran(): HasMany
     {
         return $this->hasMany(Pelanggaran::class, 'siswa_id');
     }
 
-    /**
-     * Coaching sessions received by the student.
-     */
     public function pembinaan(): HasMany
     {
         return $this->hasMany(Pembinaan::class, 'siswa_id');
     }
 
-    /**
-     * Growth monitoring records of the student.
-     */
     public function perkembangan(): HasMany
     {
         return $this->hasMany(Perkembangan::class, 'siswa_id');
@@ -71,6 +59,49 @@ class Siswa extends Model
         }
 
         return (int) $this->pelanggaran()->sum('poin');
+    }
+
+    /**
+     * Compute disciplinary threshold tier per PRD Section 4.3.
+     *
+     * @return array{tier: string, label: string, rekomendasi: string, badge_class: string}
+     */
+    public function getTingkatDisiplinAttribute(): array
+    {
+        $poin = $this->total_poin;
+
+        return match (true) {
+            $poin > 75 => [
+                'tier' => 'Tingkat V',
+                'label' => 'Kasus Berat',
+                'rekomendasi' => 'Konferensi kasus dewan guru / Pengembalian kepada orang tua.',
+                'badge_class' => 'bg-[#FEE2E2] text-[#DC2626]',
+            ],
+            $poin >= 51 => [
+                'tier' => 'Tingkat IV',
+                'label' => 'Kritis (SP 2)',
+                'rekomendasi' => 'Surat Peringatan II (SP 2) + Skorsing pembinaan di rumah dengan tugas khusus.',
+                'badge_class' => 'bg-[#FEE2E2] text-[#DC2626]',
+            ],
+            $poin >= 31 => [
+                'tier' => 'Tingkat III',
+                'label' => 'Peringatan (SP 1)',
+                'rekomendasi' => 'Surat Peringatan I (SP 1) + Pemanggilan Orang Tua ke sekolah.',
+                'badge_class' => 'bg-[#FEF3C7] text-[#92400E]',
+            ],
+            $poin >= 16 => [
+                'tier' => 'Tingkat II',
+                'label' => 'Sedang',
+                'rekomendasi' => 'Pembinaan konseling tahap 1 & pembuatan surat pernyataan siswa.',
+                'badge_class' => 'bg-[#FEF3C7] text-[#92400E]',
+            ],
+            default => [
+                'tier' => 'Tingkat I',
+                'label' => 'Ringan',
+                'rekomendasi' => 'Peringatan lisan oleh Guru BK / Wali Kelas.',
+                'badge_class' => 'bg-[#DCFCE7] text-[#166534]',
+            ],
+        };
     }
 
     /**

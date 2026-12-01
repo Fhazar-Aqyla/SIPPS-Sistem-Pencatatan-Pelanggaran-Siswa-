@@ -98,17 +98,36 @@
                 <table class="w-full text-sm">
                     <thead>
                         <tr class="border-b border-[#DCE5DD] text-[#787373] text-xs font-semibold">
-                            <th class="py-4 px-6 text-center">NIS</th>
+                            <th class="py-4 px-6 text-center">
+                                <a href="{{ route('siswa.index', ['q' => $search, 'kelas_id' => $kelasFilter, 'sort' => 'nis', 'direction' => $sort === 'nis' && $direction === 'asc' ? 'desc' : 'asc']) }}"
+                                   class="inline-flex items-center gap-1 hover:text-[#1A1A1A]">
+                                    <span>NIS</span><span class="text-[10px]">&#8645;</span>
+                                </a>
+                            </th>
                             <th class="py-4 px-6 text-center">
                                 <a href="{{ route('siswa.index', ['q' => $search, 'kelas_id' => $kelasFilter, 'sort' => 'nama', 'direction' => $sort === 'nama' && $direction === 'asc' ? 'desc' : 'asc']) }}"
                                    class="inline-flex items-center gap-1 hover:text-[#1A1A1A]">
-                                    <span>Nama Siswa</span>
-                                    <span class="text-[10px]">&#8645;</span>
+                                    <span>Nama Siswa</span><span class="text-[10px]">&#8645;</span>
                                 </a>
                             </th>
-                            <th class="py-4 px-6 text-center">Kelas</th>
-                            <th class="py-4 px-6 text-center">Jenis Kelamin</th>
-                            <th class="py-4 px-6 text-center">Status</th>
+                            <th class="py-4 px-6 text-center">
+                                <a href="{{ route('siswa.index', ['q' => $search, 'kelas_id' => $kelasFilter, 'sort' => 'kelas_id', 'direction' => $sort === 'kelas_id' && $direction === 'asc' ? 'desc' : 'asc']) }}"
+                                   class="inline-flex items-center gap-1 hover:text-[#1A1A1A]">
+                                    <span>Kelas</span><span class="text-[10px]">&#8645;</span>
+                                </a>
+                            </th>
+                            <th class="py-4 px-6 text-center">
+                                <a href="{{ route('siswa.index', ['q' => $search, 'kelas_id' => $kelasFilter, 'sort' => 'jenis_kelamin', 'direction' => $sort === 'jenis_kelamin' && $direction === 'asc' ? 'desc' : 'asc']) }}"
+                                   class="inline-flex items-center gap-1 hover:text-[#1A1A1A]">
+                                    <span>Jenis Kelamin</span><span class="text-[10px]">&#8645;</span>
+                                </a>
+                            </th>
+                            <th class="py-4 px-6 text-center">
+                                <a href="{{ route('siswa.index', ['q' => $search, 'kelas_id' => $kelasFilter, 'sort' => 'status', 'direction' => $sort === 'status' && $direction === 'asc' ? 'desc' : 'asc']) }}"
+                                   class="inline-flex items-center gap-1 hover:text-[#1A1A1A]">
+                                    <span>Status</span><span class="text-[10px]">&#8645;</span>
+                                </a>
+                            </th>
                             <th class="py-4 px-6 text-center">Aksi</th>
                         </tr>
                     </thead>

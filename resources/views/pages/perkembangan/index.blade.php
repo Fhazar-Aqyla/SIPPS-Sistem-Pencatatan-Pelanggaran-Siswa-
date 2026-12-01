@@ -207,12 +207,7 @@
                 @csrf
                 <div>
                     <label class="block text-xs font-medium text-[#787373] mb-1.5">Siswa *</label>
-                    <select name="siswa_id" required class="w-full h-11 px-4 rounded-xl bg-[#F5F7F5] border border-[#DCE5DD] text-sm outline-none">
-                        <option value="">-- Pilih Siswa --</option>
-                        @foreach($siswaOptions as $sis)
-                            <option value="{{ $sis->id }}">{{ $sis->nis }} — {{ $sis->nama }} ({{ $sis->kelas?->nama_kelas }})</option>
-                        @endforeach
-                    </select>
+                    <x-ui.student-select :students="$siswaOptions" name="siswa_id" />
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>

@@ -51,6 +51,7 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/siswa/import/template', [SiswaImportController::class, 'template'])->name('siswa.import.template');
     Route::post('/siswa/import', [SiswaImportController::class, 'store'])->name('siswa.import');
+    Route::get('/siswa/{siswa}/rekap-pdf', [SiswaController::class, 'exportPdf'])->name('siswa.rekap-pdf');
     Route::resource('siswa', SiswaController::class)->except(['create', 'edit']);
 
     Route::get('/pelanggaran/export/excel', [PelanggaranExportController::class, 'exportExcel'])->name('pelanggaran.export.excel');

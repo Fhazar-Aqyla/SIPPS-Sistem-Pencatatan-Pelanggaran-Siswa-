@@ -2,7 +2,9 @@
 
 namespace Tests\Feature;
 
+use App\Models\KategoriPelanggaran;
 use App\Models\Kelas;
+use App\Models\Pelanggaran;
 use App\Models\Siswa;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -90,5 +92,33 @@ class MasterAndSiswaTest extends TestCase
             ->assertRedirect('/siswa');
 
         $this->assertSoftDeleted('siswa', ['id' => $siswa->id]);
+    }
+
+    public function test_siswa_disciplinary_threshold_tiers_and_rekap_pdf_work(): void
+    {
+        $user = User::factory()->create();
+        $kelas = Kelas::factory()->create(['nama_kelas' => 'XI RPL 1']);
+        $siswa = Siswa::factory()->create(['kelas_id' => $kelas->id]);
+        $kategori = KategoriPelanggaran::factory()->create(['poin' => 35]);
+
+        Pelanggaran::factory()->create([
+            'siswa_id' => $siswa->id,
+            'kategori_id' => $kategori->id,
+            'poin' => 35,
+            'dicatat_oleh' => $user->id,
+        ]);
+
+        $freshSiswa = $siswa->fresh();
+        $this->assertSame('Tingkat III', $freshSiswa->tingkat_disiplin['tier']);
+        $this->assertSame('Peringatan (SP 1)', $freshSiswa->tingkat_disiplin['label']);
+
+        $this->actingAs($user)
+            ->get("/siswa/{$siswa->id}")
+            ->assertStatus(200)
+            ->assertSee('Tingkat III');
+
+        $this->actingAs($user)
+            ->get("/siswa/{$siswa->id}/rekap-pdf")
+            ->assertStatus(200);
     }
 }
