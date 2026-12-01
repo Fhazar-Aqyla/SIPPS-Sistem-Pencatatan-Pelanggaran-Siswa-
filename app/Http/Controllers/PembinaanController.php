@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\StorePembinaanRequest;
 use App\Models\Pelanggaran;
 use App\Models\Pembinaan;
 use App\Models\Siswa;
@@ -19,6 +20,8 @@ class PembinaanController extends Controller
     {
         $search = trim((string) $request->query('q', ''));
         $periode = (string) $request->query('periode', '30_hari');
+        $sort = (string) $request->query('sort', 'tanggal_pembinaan');
+        $direction = $request->query('direction', 'desc') === 'asc' ? 'asc' : 'desc';
 
         $pembinaanList = Pembinaan::query()
             ->with(['siswa.kelas', 'pembina', 'pelanggaran.kategori'])
@@ -29,7 +32,11 @@ class PembinaanController extends Controller
                         ->orWhereHas('siswa', fn ($q) => $q->where('nama', 'like', "%{$search}%")->orWhere('nis', 'like', "%{$search}%"));
                 });
             })
-            ->latest('tanggal_pembinaan')
+            ->when($sort === 'nama_siswa', function ($query) use ($direction) {
+                $query->leftJoin('siswa', 'pembinaan.siswa_id', '=', 'siswa.id')
+                    ->select('pembinaan.*')
+                    ->orderBy('siswa.nama', $direction);
+            }, fn ($query) => $query->orderBy('tanggal_pembinaan', $direction))
             ->paginate(10)
             ->withQueryString();
 
@@ -50,23 +57,15 @@ class PembinaanController extends Controller
             'siswaOptions',
             'pelanggaranOptions',
             'search',
-            'periode'
+            'periode',
+            'sort',
+            'direction'
         ));
     }
 
-    public function store(Request $request): RedirectResponse
+    public function store(StorePembinaanRequest $request): RedirectResponse
     {
-        $validated = $request->validate([
-            'siswa_id' => ['required', 'exists:siswa,id'],
-            'pelanggaran_id' => ['nullable', 'exists:pelanggaran,id'],
-            'tanggal_pembinaan' => ['required', 'date'],
-            'waktu_pembinaan' => ['nullable', 'string', 'max:20'],
-            'lokasi' => ['nullable', 'string', 'max:100'],
-            'jenis_pembinaan' => ['required', 'string', 'max:100'],
-            'catatan' => ['nullable', 'string', 'max:2000'],
-            'hasil_pembinaan' => ['nullable', 'string', 'max:2000'],
-            'status' => ['required', 'in:Selesai,Tindak Lanjut'],
-        ]);
+        $validated = $request->validated();
 
         Pembinaan::create([
             ...$validated,
@@ -133,6 +132,23 @@ class PembinaanController extends Controller
         }
 
         return $excel->downloadXlsx('rekap-pembinaan-sipps.xlsx', $headers, $rows);
+    }
+
+    public function exportPdf(Request $request): Response
+    {
+        $periode = (string) $request->query('periode', '30_hari');
+        $items = Pembinaan::with(['siswa.kelas', 'pembina'])
+            ->filterPeriode($periode)
+            ->latest('tanggal_pembinaan')
+            ->get();
+
+        $pdf = Pdf::loadView('reports.pembinaan-pdf', [
+            'items' => $items,
+            'periode' => $periode,
+            'dicetakOleh' => $request->user()?->name ?? 'Guru BK',
+        ])->setPaper('a4', 'landscape');
+
+        return $pdf->download('rekap-pembinaan-sipps.pdf');
     }
 
     public function suratPanggilanPdf(Pembinaan $pembinaan): Response

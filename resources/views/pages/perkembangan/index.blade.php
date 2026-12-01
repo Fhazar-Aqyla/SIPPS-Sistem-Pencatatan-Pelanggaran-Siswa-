@@ -145,11 +145,26 @@
                 <table class="w-full text-sm">
                     <thead>
                         <tr class="border-b border-[#DCE5DD] text-[#787373] text-xs font-semibold">
-                            <th class="py-4 px-5 text-center">Nama Siswa</th>
+                            <th class="py-4 px-5 text-center">
+                                <a href="{{ route('perkembangan.index', ['q' => $search, 'periode' => $periode, 'sort' => 'nama_siswa', 'direction' => $sort === 'nama_siswa' && $direction === 'asc' ? 'desc' : 'asc']) }}"
+                                   class="inline-flex items-center gap-1 hover:text-[#1A1A1A]">
+                                    <span>Nama Siswa</span><span class="text-[10px]">&#8645;</span>
+                                </a>
+                            </th>
                             <th class="py-4 px-5 text-center">NIS</th>
                             <th class="py-4 px-5 text-center">Kelas</th>
-                            <th class="py-4 px-5 text-center">Pemantauan Terakhir</th>
-                            <th class="py-4 px-5 text-center">Perkembangan</th>
+                            <th class="py-4 px-5 text-center">
+                                <a href="{{ route('perkembangan.index', ['q' => $search, 'periode' => $periode, 'sort' => 'tanggal_pemantauan', 'direction' => $sort === 'tanggal_pemantauan' && $direction === 'asc' ? 'desc' : 'asc']) }}"
+                                   class="inline-flex items-center gap-1 hover:text-[#1A1A1A]">
+                                    <span>Pemantauan Terakhir</span><span class="text-[10px]">&#8645;</span>
+                                </a>
+                            </th>
+                            <th class="py-4 px-5 text-center">
+                                <a href="{{ route('perkembangan.index', ['q' => $search, 'periode' => $periode, 'sort' => 'status', 'direction' => $sort === 'status' && $direction === 'asc' ? 'desc' : 'asc']) }}"
+                                   class="inline-flex items-center gap-1 hover:text-[#1A1A1A]">
+                                    <span>Perkembangan</span><span class="text-[10px]">&#8645;</span>
+                                </a>
+                            </th>
                             <th class="py-4 px-5 text-center">Aksi</th>
                         </tr>
                     </thead>

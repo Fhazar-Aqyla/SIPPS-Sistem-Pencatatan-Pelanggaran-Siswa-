@@ -82,8 +82,18 @@
                             <th class="py-4 px-5 text-left">Permasalahan</th>
                             <th class="py-4 px-5 text-left">Tindak Lanjut</th>
                             <th class="py-4 px-5 text-center">Pembina</th>
-                            <th class="py-4 px-5 text-center">Tenggat</th>
-                            <th class="py-4 px-5 text-center">Keterangan</th>
+                            <th class="py-4 px-5 text-center">
+                                <a href="{{ route('tindak-lanjut.index', ['q' => $search, 'periode' => $periode, 'sort' => 'tanggal', 'direction' => $sort === 'tanggal' && $direction === 'asc' ? 'desc' : 'asc']) }}"
+                                   class="inline-flex items-center gap-1 hover:text-[#1A1A1A]">
+                                    <span>Tenggat</span><span class="text-[10px]">&#8645;</span>
+                                </a>
+                            </th>
+                            <th class="py-4 px-5 text-center">
+                                <a href="{{ route('tindak-lanjut.index', ['q' => $search, 'periode' => $periode, 'sort' => 'status', 'direction' => $sort === 'status' && $direction === 'asc' ? 'desc' : 'asc']) }}"
+                                   class="inline-flex items-center gap-1 hover:text-[#1A1A1A]">
+                                    <span>Keterangan</span><span class="text-[10px]">&#8645;</span>
+                                </a>
+                            </th>
                             <th class="py-4 px-5 text-center">Aksi</th>
                         </tr>
                     </thead>

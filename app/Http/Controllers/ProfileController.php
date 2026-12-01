@@ -2,10 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\UpdateProfileRequest;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
 class ProfileController extends Controller
@@ -17,20 +17,9 @@ class ProfileController extends Controller
         ]);
     }
 
-    public function update(Request $request): RedirectResponse
+    public function update(UpdateProfileRequest $request): RedirectResponse
     {
-        $user = $request->user();
-
-        $validated = $request->validate([
-            'name' => ['required', 'string', 'max:150'],
-            'email' => ['required', 'email', 'max:100', Rule::unique('users', 'email')->ignore($user->id)],
-        ], [
-            'name.required' => 'Nama guru wajib diisi.',
-            'email.required' => 'Email guru wajib diisi.',
-            'email.unique' => 'Email tersebut sudah digunakan oleh akun lain.',
-        ]);
-
-        $user->update($validated);
+        $request->user()->update($request->validated());
 
         return back()->with('success', 'Informasi profil berhasil diperbarui.');
     }

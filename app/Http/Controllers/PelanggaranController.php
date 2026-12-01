@@ -17,7 +17,7 @@ class PelanggaranController extends Controller
     {
         $search = trim((string) $request->query('q', ''));
         $periode = (string) $request->query('periode', '30_hari');
-        $sort = $request->query('sort', 'tanggal_kejadian');
+        $sort = (string) $request->query('sort', 'tanggal_kejadian');
         $direction = $request->query('direction', 'desc') === 'asc' ? 'asc' : 'desc';
 
         $pelanggaranList = Pelanggaran::query()
@@ -30,8 +30,17 @@ class PelanggaranController extends Controller
                         ->orWhereHas('kategori', fn ($q) => $q->where('nama', 'like', "%{$search}%"));
                 });
             })
-            ->when(in_array($sort, ['tanggal_kejadian', 'poin'], true), fn ($q) => $q->orderBy($sort, $direction))
-            ->when(! in_array($sort, ['tanggal_kejadian', 'poin'], true), fn ($q) => $q->latest('tanggal_kejadian'))
+            ->when($sort === 'nama_siswa', function ($query) use ($direction) {
+                $query->leftJoin('siswa', 'pelanggaran.siswa_id', '=', 'siswa.id')
+                    ->select('pelanggaran.*')
+                    ->orderBy('siswa.nama', $direction);
+            }, function ($query) use ($sort, $direction) {
+                if (in_array($sort, ['tanggal_kejadian', 'poin'], true)) {
+                    $query->orderBy($sort, $direction);
+                } else {
+                    $query->latest('tanggal_kejadian');
+                }
+            })
             ->paginate(10)
             ->withQueryString();
 

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Master;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Master\KategoriRequest;
 use App\Models\KategoriPelanggaran;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -33,19 +34,9 @@ class KategoriPelanggaranController extends Controller
         return view('pages.master.kategori', compact('kategori', 'search', 'sort', 'direction'));
     }
 
-    public function store(Request $request): RedirectResponse
+    public function store(KategoriRequest $request): RedirectResponse
     {
-        $validated = $request->validate([
-            'nama' => ['required', 'string', 'max:100', 'unique:kategori_pelanggaran,nama'],
-            'poin' => ['required', 'integer', 'min:1', 'max:500'],
-            'deskripsi' => ['nullable', 'string', 'max:1000'],
-            'aktif' => ['nullable', 'boolean'],
-        ], [
-            'nama.required' => 'Nama kategori pelanggaran wajib diisi.',
-            'nama.unique' => 'Kategori pelanggaran sudah ada.',
-            'poin.required' => 'Bobot poin wajib diisi.',
-            'poin.min' => 'Poin minimal bernilai 1.',
-        ]);
+        $validated = $request->validated();
 
         KategoriPelanggaran::create([
             'nama' => $validated['nama'],
@@ -58,18 +49,9 @@ class KategoriPelanggaranController extends Controller
             ->with('success', 'Kategori pelanggaran berhasil ditambahkan.');
     }
 
-    public function update(Request $request, KategoriPelanggaran $kategori): RedirectResponse
+    public function update(KategoriRequest $request, KategoriPelanggaran $kategori): RedirectResponse
     {
-        $validated = $request->validate([
-            'nama' => ['required', 'string', 'max:100', "unique:kategori_pelanggaran,nama,{$kategori->id}"],
-            'poin' => ['required', 'integer', 'min:1', 'max:500'],
-            'deskripsi' => ['nullable', 'string', 'max:1000'],
-            'aktif' => ['nullable', 'boolean'],
-        ], [
-            'nama.required' => 'Nama kategori pelanggaran wajib diisi.',
-            'nama.unique' => 'Kategori pelanggaran sudah ada.',
-            'poin.required' => 'Bobot poin wajib diisi.',
-        ]);
+        $validated = $request->validated();
 
         $kategori->update([
             'nama' => $validated['nama'],

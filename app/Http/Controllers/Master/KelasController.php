@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Master;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Master\KelasRequest;
 use App\Models\Kelas;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -28,17 +29,9 @@ class KelasController extends Controller
         return view('pages.master.kelas', compact('kelas', 'search', 'direction'));
     }
 
-    public function store(Request $request): RedirectResponse
+    public function store(KelasRequest $request): RedirectResponse
     {
-        $validated = $request->validate([
-            'tingkat' => ['required', 'in:X,XI,XII'],
-            'jurusan' => ['required', 'string', 'max:30'],
-            'nomor_rombel' => ['required', 'string', 'max:10'],
-        ], [
-            'tingkat.required' => 'Tingkat kelas wajib dipilih.',
-            'jurusan.required' => 'Jurusan wajib diisi.',
-            'nomor_rombel.required' => 'Nomor rombel wajib diisi.',
-        ]);
+        $validated = $request->validated();
 
         $jurusan = mb_strtoupper(trim($validated['jurusan']));
         $rombel = trim($validated['nomor_rombel']);
@@ -59,13 +52,9 @@ class KelasController extends Controller
             ->with('success', "Data kelas {$namaKelas} berhasil ditambahkan.");
     }
 
-    public function update(Request $request, Kelas $kelas): RedirectResponse
+    public function update(KelasRequest $request, Kelas $kelas): RedirectResponse
     {
-        $validated = $request->validate([
-            'tingkat' => ['required', 'in:X,XI,XII'],
-            'jurusan' => ['required', 'string', 'max:30'],
-            'nomor_rombel' => ['required', 'string', 'max:10'],
-        ]);
+        $validated = $request->validated();
 
         $jurusan = mb_strtoupper(trim($validated['jurusan']));
         $rombel = trim($validated['nomor_rombel']);

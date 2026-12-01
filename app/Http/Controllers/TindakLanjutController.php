@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\StoreTindakLanjutRequest;
 use App\Models\Pembinaan;
 use App\Models\TindakLanjut;
 use Illuminate\Http\RedirectResponse;
@@ -15,6 +16,8 @@ class TindakLanjutController extends Controller
     {
         $search = trim((string) $request->query('q', ''));
         $periode = (string) $request->query('periode', '30_hari');
+        $sort = (string) $request->query('sort', 'tanggal');
+        $direction = $request->query('direction', 'desc') === 'asc' ? 'asc' : 'desc';
 
         $tindakLanjutList = TindakLanjut::query()
             ->with(['pembinaan.siswa.kelas', 'pembinaan.pembina', 'pembinaan.pelanggaran.kategori'])
@@ -25,7 +28,7 @@ class TindakLanjutController extends Controller
                         ->orWhereHas('pembinaan.siswa', fn ($q) => $q->where('nama', 'like', "%{$search}%")->orWhere('nis', 'like', "%{$search}%"));
                 });
             })
-            ->latest('tanggal')
+            ->when($sort === 'status', fn ($q) => $q->orderBy('status', $direction), fn ($q) => $q->orderBy('tanggal', $direction))
             ->paginate(10)
             ->withQueryString();
 
@@ -42,19 +45,15 @@ class TindakLanjutController extends Controller
             'selesaiCount',
             'pembinaanOptions',
             'search',
-            'periode'
+            'periode',
+            'sort',
+            'direction'
         ));
     }
 
-    public function store(Request $request): RedirectResponse
+    public function store(StoreTindakLanjutRequest $request): RedirectResponse
     {
-        $validated = $request->validate([
-            'pembinaan_id' => ['required', 'exists:pembinaan,id'],
-            'tanggal' => ['required', 'date'],
-            'rencana' => ['required', 'string', 'max:2000'],
-            'langkah_text' => ['nullable', 'string', 'max:2000'],
-            'status' => ['required', 'in:Belum,Berjalan,Selesai'],
-        ]);
+        $validated = $request->validated();
 
         $langkah = null;
         if (! empty($validated['langkah_text'])) {

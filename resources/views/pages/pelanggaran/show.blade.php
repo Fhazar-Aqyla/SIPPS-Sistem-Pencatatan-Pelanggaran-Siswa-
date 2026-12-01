@@ -37,6 +37,14 @@
                         <span>Catat pembinaan</span>
                         <span class="w-5 h-5 rounded-full bg-white flex items-center justify-center">+</span>
                     </button>
+                    <form method="POST" action="{{ route('pelanggaran.destroy', $pelanggaran) }}" onsubmit="return confirm('Arsipkan catatan pelanggaran ini?')">
+                        @csrf
+                        @method('DELETE')
+                        <button type="submit"
+                                class="inline-flex items-center gap-2 h-10 px-4 rounded-full bg-[#FEE2E2] hover:bg-[#FECACA] border border-[#FCA5A5] text-[#DC2626] text-xs font-semibold cursor-pointer">
+                            <span>Arsipkan</span>
+                        </button>
+                    </form>
                 </div>
             </div>
         </div>

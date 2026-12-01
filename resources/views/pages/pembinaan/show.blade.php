@@ -36,6 +36,14 @@
                             class="inline-flex items-center gap-2 h-10 px-4 rounded-full bg-[#EFF3EF] hover:bg-[#DEE8E0] border border-[#DCE5DD] text-[#26652E] text-xs font-semibold cursor-pointer">
                         <span>Edit pembinaan</span>
                     </button>
+                    <form method="POST" action="{{ route('pembinaan.destroy', $pembinaan) }}" onsubmit="return confirm('Arsipkan catatan pembinaan ini?')">
+                        @csrf
+                        @method('DELETE')
+                        <button type="submit"
+                                class="inline-flex items-center gap-2 h-10 px-4 rounded-full bg-[#FEE2E2] hover:bg-[#FECACA] border border-[#FCA5A5] text-[#DC2626] text-xs font-semibold cursor-pointer">
+                            <span>Arsipkan</span>
+                        </button>
+                    </form>
                 </div>
             </div>
         </div>

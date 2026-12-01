@@ -107,12 +107,27 @@
                 <table class="w-full text-sm">
                     <thead>
                         <tr class="border-b border-[#DCE5DD] text-[#787373] text-xs font-semibold">
-                            <th class="py-4 px-5 text-center">Tanggal Kejadian</th>
-                            <th class="py-4 px-5 text-center">Nama Siswa</th>
+                            <th class="py-4 px-5 text-center">
+                                <a href="{{ route('pelanggaran.index', ['q' => $search, 'periode' => $periode, 'sort' => 'tanggal_kejadian', 'direction' => $sort === 'tanggal_kejadian' && $direction === 'asc' ? 'desc' : 'asc']) }}"
+                                   class="inline-flex items-center gap-1 hover:text-[#1A1A1A]">
+                                    <span>Tanggal Kejadian</span><span class="text-[10px]">&#8645;</span>
+                                </a>
+                            </th>
+                            <th class="py-4 px-5 text-center">
+                                <a href="{{ route('pelanggaran.index', ['q' => $search, 'periode' => $periode, 'sort' => 'nama_siswa', 'direction' => $sort === 'nama_siswa' && $direction === 'asc' ? 'desc' : 'asc']) }}"
+                                   class="inline-flex items-center gap-1 hover:text-[#1A1A1A]">
+                                    <span>Nama Siswa</span><span class="text-[10px]">&#8645;</span>
+                                </a>
+                            </th>
                             <th class="py-4 px-5 text-center">Kelas</th>
                             <th class="py-4 px-5 text-center">Kategori</th>
                             <th class="py-4 px-5 text-left">Deskripsi</th>
-                            <th class="py-4 px-5 text-center">Poin</th>
+                            <th class="py-4 px-5 text-center">
+                                <a href="{{ route('pelanggaran.index', ['q' => $search, 'periode' => $periode, 'sort' => 'poin', 'direction' => $sort === 'poin' && $direction === 'asc' ? 'desc' : 'asc']) }}"
+                                   class="inline-flex items-center gap-1 hover:text-[#1A1A1A]">
+                                    <span>Poin</span><span class="text-[10px]">&#8645;</span>
+                                </a>
+                            </th>
                             <th class="py-4 px-5 text-center">Aksi</th>
                         </tr>
                     </thead>
@@ -248,9 +263,12 @@
         <x-ui.modal name="openImport" title="Impor Data Pelanggaran (Excel / CSV)">
             <form method="POST" action="{{ route('pelanggaran.import') }}" enctype="multipart/form-data" class="space-y-4">
                 @csrf
-                <p class="text-xs text-[#787373] bg-[#F5F7F5] p-4 rounded-2xl border border-[#DCE5DD]">
-                    Format kolom: <strong class="text-[#1A1A1A]">NIS, Kategori, Tanggal (YYYY-MM-DD), Deskripsi</strong>. Poin akan disalin otomatis dari Master Kategori.
-                </p>
+                <div class="text-xs text-[#787373] bg-[#F5F7F5] p-4 rounded-2xl border border-[#DCE5DD] space-y-2">
+                    <p>Format kolom: <strong class="text-[#1A1A1A]">NIS, Kategori, Tanggal (YYYY-MM-DD), Deskripsi</strong>. Poin akan disalin otomatis dari Master Kategori.</p>
+                    <a href="{{ route('pelanggaran.import.template') }}" class="inline-flex items-center gap-1 font-semibold text-[#26652E] hover:underline">
+                        &darr; Unduh Template Excel (.xlsx)
+                    </a>
+                </div>
                 <input type="file" name="file" required accept=".xlsx,.xls,.csv"
                        class="w-full text-xs text-[#787373] file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-[#E9F0EA] file:text-[#26652E]" />
                 <div class="pt-2 flex justify-end gap-2">

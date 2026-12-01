@@ -12,6 +12,11 @@
                 <span>Export Data Excel</span>
                 <span class="w-6 h-6 rounded-full bg-white flex items-center justify-center">&darr;</span>
             </a>
+            <a href="{{ route('pembinaan.export.pdf', ['periode' => $periode]) }}"
+               class="inline-flex items-center gap-2.5 h-10 pl-4 pr-2.5 rounded-full bg-[#EFF3EF] hover:bg-[#DEE8E0] border border-[#DCE5DD] text-[#26652E] text-xs font-semibold transition-colors">
+                <span>Export Data PDF</span>
+                <span class="w-6 h-6 rounded-full bg-white flex items-center justify-center">&darr;</span>
+            </a>
         </div>
 
         <!-- 3 Stat Cards -->
@@ -88,8 +93,18 @@
                 <table class="w-full text-sm">
                     <thead>
                         <tr class="border-b border-[#DCE5DD] text-[#787373] text-xs font-semibold">
-                            <th class="py-4 px-5 text-center">Tanggal Pembinaan</th>
-                            <th class="py-4 px-5 text-center">Nama Siswa</th>
+                            <th class="py-4 px-5 text-center">
+                                <a href="{{ route('pembinaan.index', ['q' => $search, 'periode' => $periode, 'sort' => 'tanggal_pembinaan', 'direction' => $sort === 'tanggal_pembinaan' && $direction === 'asc' ? 'desc' : 'asc']) }}"
+                                   class="inline-flex items-center gap-1 hover:text-[#1A1A1A]">
+                                    <span>Tanggal Pembinaan</span><span class="text-[10px]">&#8645;</span>
+                                </a>
+                            </th>
+                            <th class="py-4 px-5 text-center">
+                                <a href="{{ route('pembinaan.index', ['q' => $search, 'periode' => $periode, 'sort' => 'nama_siswa', 'direction' => $sort === 'nama_siswa' && $direction === 'asc' ? 'desc' : 'asc']) }}"
+                                   class="inline-flex items-center gap-1 hover:text-[#1A1A1A]">
+                                    <span>Nama Siswa</span><span class="text-[10px]">&#8645;</span>
+                                </a>
+                            </th>
                             <th class="py-4 px-5 text-center">Kelas</th>
                             <th class="py-4 px-5 text-center">Jenis Pembinaan</th>
                             <th class="py-4 px-5 text-center">Pembina</th>

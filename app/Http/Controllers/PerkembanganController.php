@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\StorePerkembanganRequest;
 use App\Models\Pelanggaran;
 use App\Models\Perkembangan;
 use App\Models\Siswa;
@@ -16,6 +17,8 @@ class PerkembanganController extends Controller
     {
         $search = trim((string) $request->query('q', ''));
         $periode = (string) $request->query('periode', '30_hari');
+        $sort = (string) $request->query('sort', 'tanggal_pemantauan');
+        $direction = $request->query('direction', 'desc') === 'asc' ? 'asc' : 'desc';
 
         $perkembanganList = Perkembangan::query()
             ->with(['siswa.kelas', 'pencatat'])
@@ -23,7 +26,11 @@ class PerkembanganController extends Controller
             ->when($search !== '', function ($query) use ($search) {
                 $query->whereHas('siswa', fn ($q) => $q->where('nama', 'like', "%{$search}%")->orWhere('nis', 'like', "%{$search}%"));
             })
-            ->latest('tanggal_pemantauan')
+            ->when($sort === 'nama_siswa', function ($query) use ($direction) {
+                $query->leftJoin('siswa', 'perkembangan.siswa_id', '=', 'siswa.id')
+                    ->select('perkembangan.*')
+                    ->orderBy('siswa.nama', $direction);
+            }, fn ($query) => $query->orderBy(in_array($sort, ['tanggal_pemantauan', 'status'], true) ? $sort : 'tanggal_pemantauan', $direction))
             ->paginate(10)
             ->withQueryString();
 
@@ -33,7 +40,6 @@ class PerkembanganController extends Controller
 
         $siswaOptions = Siswa::with('kelas')->where('status', 'Aktif')->orderBy('nama')->get();
 
-        // Academic year monthly chart Jul - Jun
         $academicMonths = [
             ['month' => 7, 'label' => 'Jul'],
             ['month' => 8, 'label' => 'Aug'],
@@ -71,23 +77,18 @@ class PerkembanganController extends Controller
             'siswaOptions' => $siswaOptions,
             'search' => $search,
             'periode' => $periode,
+            'sort' => $sort,
+            'direction' => $direction,
             'chartLabels' => array_column($academicMonths, 'label'),
             'chartValues' => $chartValues,
             'chartPointColors' => $chartPointColors,
         ]);
     }
 
-    public function store(Request $request): RedirectResponse
+    public function store(StorePerkembanganRequest $request): RedirectResponse
     {
-        $validated = $request->validate([
-            'siswa_id' => ['required', 'exists:siswa,id'],
-            'tanggal_pemantauan' => ['required', 'date'],
-            'status' => ['required', 'in:Membaik,Perhatian,Belum mulai'],
-            'catatan' => ['nullable', 'string', 'max:2000'],
-        ]);
-
         Perkembangan::create([
-            ...$validated,
+            ...$request->validated(),
             'dicatat_oleh' => $request->user()->id,
         ]);
 

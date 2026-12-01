@@ -103,5 +103,10 @@ class PelanggaranAndBkTest extends TestCase
 
         $this->actingAs($user)->get('/pelanggaran/export/excel')->assertStatus(200);
         $this->actingAs($user)->get('/pelanggaran/export/pdf')->assertStatus(200);
+        $this->actingAs($user)->get('/pelanggaran/import/template')->assertStatus(200);
+        $this->actingAs($user)->get('/pembinaan/export/pdf')->assertStatus(200);
+
+        $this->actingAs($user)->delete("/pelanggaran/{$pelanggaran->id}")->assertRedirect('/pelanggaran');
+        $this->assertSoftDeleted('pelanggaran', ['id' => $pelanggaran->id]);
     }
 }

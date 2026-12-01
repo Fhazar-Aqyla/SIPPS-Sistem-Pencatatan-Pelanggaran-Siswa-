@@ -54,12 +54,14 @@ Route::middleware('auth')->group(function () {
     Route::get('/siswa/{siswa}/rekap-pdf', [SiswaController::class, 'exportPdf'])->name('siswa.rekap-pdf');
     Route::resource('siswa', SiswaController::class)->except(['create', 'edit']);
 
+    Route::get('/pelanggaran/import/template', [PelanggaranExportController::class, 'template'])->name('pelanggaran.import.template');
     Route::get('/pelanggaran/export/excel', [PelanggaranExportController::class, 'exportExcel'])->name('pelanggaran.export.excel');
     Route::get('/pelanggaran/export/pdf', [PelanggaranExportController::class, 'exportPdf'])->name('pelanggaran.export.pdf');
     Route::post('/pelanggaran/import', [PelanggaranExportController::class, 'import'])->name('pelanggaran.import');
     Route::resource('pelanggaran', PelanggaranController::class)->except(['create', 'edit']);
 
     Route::get('/pembinaan/export/excel', [PembinaanController::class, 'exportExcel'])->name('pembinaan.export.excel');
+    Route::get('/pembinaan/export/pdf', [PembinaanController::class, 'exportPdf'])->name('pembinaan.export.pdf');
     Route::get('/pembinaan/{pembinaan}/surat-panggilan', [PembinaanController::class, 'suratPanggilanPdf'])->name('pembinaan.surat-panggilan');
     Route::resource('pembinaan', PembinaanController::class)->except(['create', 'edit']);
 

@@ -18,6 +18,17 @@ class PelanggaranExportController extends Controller
 {
     public function __construct(private readonly ExcelService $excel) {}
 
+    public function template(): StreamedResponse
+    {
+        $headers = ['NIS', 'Kategori', 'Tanggal (YYYY-MM-DD)', 'Deskripsi'];
+        $sampleRows = [
+            ['2025001', 'Keterlambatan', now()->toDateString(), 'Terlambat masuk gerbang pukul 07.15 WIB'],
+            ['2025002', 'Atribut', now()->toDateString(), 'Tidak memakai dasi saat apel pagi'],
+        ];
+
+        return $this->excel->downloadXlsx('template-import-pelanggaran.xlsx', $headers, $sampleRows);
+    }
+
     public function exportExcel(Request $request): StreamedResponse
     {
         $periode = (string) $request->query('periode', '30_hari');
