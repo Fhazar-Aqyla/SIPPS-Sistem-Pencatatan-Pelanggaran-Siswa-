@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Models\User;
+use App\Notifications\ResetPasswordNotification;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
@@ -52,15 +53,22 @@ class PasswordResetController extends Controller
             'email' => $user->email,
         ]);
 
-        Log::info('SIPPS Password Reset Link generated', [
-            'email' => $user->email,
-            'reset_url' => $resetUrl,
-        ]);
+        $user->notify(new ResetPasswordNotification($resetUrl));
 
-        return redirect()->route('password.reset', [
-            'token' => $plainToken,
-            'email' => $user->email,
-        ])->with('status', 'Email terverifikasi. Silakan buat password baru Anda.');
+        $isLocalMailer = in_array((string) config('mail.default'), ['log', 'array'], true);
+
+        if ($isLocalMailer) {
+            Log::info('SIPPS Password Reset Link generated (local mailer)', [
+                'email' => $user->email,
+                'reset_url' => $resetUrl,
+            ]);
+
+            return back()
+                ->with('status', 'Tautan reset password telah dibuat (mode mail lokal).')
+                ->with('dev_reset_url', $resetUrl);
+        }
+
+        return back()->with('status', 'Tautan reset password telah dikirim ke alamat email Anda.');
     }
 
     public function edit(Request $request, string $token): View

@@ -12,6 +12,17 @@
         <p class="mt-2 text-xs sm:text-sm text-[#787373]">Masukkan email untuk ubah<br>password</p>
     </div>
 
+    @if (session('status'))
+        <div class="mb-5 rounded-xl bg-[#DCFCE7] border border-[#166534]/20 px-4 py-3 text-xs font-medium text-[#166534] space-y-2">
+            <div>{{ session('status') }}</div>
+            @if (session('dev_reset_url'))
+                <a href="{{ session('dev_reset_url') }}" class="inline-block underline font-bold text-[#26652E]">
+                    Buka Tautan Reset Password &rarr;
+                </a>
+            @endif
+        </div>
+    @endif
+
     @if ($errors->any())
         <div class="mb-5 rounded-xl bg-[#FEE2E2] border border-[#DC2626]/20 px-4 py-3 text-xs font-medium text-[#DC2626]">
             {{ $errors->first() }}

@@ -3,8 +3,10 @@
 namespace Tests\Feature;
 
 use App\Models\User;
+use App\Notifications\ResetPasswordNotification;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Notification;
 use Tests\TestCase;
 
 class AuthTest extends TestCase
@@ -60,26 +62,39 @@ class AuthTest extends TestCase
         $this->assertGuest();
     }
 
-    public function test_password_reset_flow_works_with_single_use_token(): void
+    public function test_password_reset_sends_notification_and_uses_single_use_token(): void
     {
+        Notification::fake();
+
         $user = User::factory()->create([
             'email' => 'anggiaskyee.smkpgri@tlgsr.ac.id',
             'password' => Hash::make('oldpassword'),
         ]);
+
+        // Test production SMTP mode hides direct reset URL from session
+        config(['mail.default' => 'smtp']);
 
         $verifyResponse = $this->post('/lupa-password', [
             'email' => $user->email,
         ]);
 
         $verifyResponse->assertRedirect();
-        $location = $verifyResponse->headers->get('Location');
-        $this->assertNotNull($location);
+        $verifyResponse->assertSessionMissing('dev_reset_url');
 
-        parse_str(parse_url($location, PHP_URL_QUERY) ?? '', $query);
-        $path = parse_url($location, PHP_URL_PATH) ?? '';
+        $resetUrl = null;
+        Notification::assertSentTo($user, ResetPasswordNotification::class, function (ResetPasswordNotification $notification) use (&$resetUrl) {
+            $resetUrl = $notification->resetUrl;
+
+            return true;
+        });
+
+        $this->assertNotNull($resetUrl);
+
+        parse_str(parse_url($resetUrl, PHP_URL_QUERY) ?? '', $query);
+        $path = parse_url($resetUrl, PHP_URL_PATH) ?? '';
         $token = basename($path);
 
-        $this->get($location)->assertStatus(200)->assertSee('Buat Password Baru');
+        $this->get($resetUrl)->assertStatus(200)->assertSee('Buat Password Baru');
 
         $resetResponse = $this->post('/reset-password', [
             'token' => $token,
