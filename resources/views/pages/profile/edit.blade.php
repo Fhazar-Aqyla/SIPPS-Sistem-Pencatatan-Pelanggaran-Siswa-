@@ -13,11 +13,13 @@
                  class="w-full h-full object-cover object-center" />
         </div>
 
-        <div class="px-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4 -mt-14">
+        <div class="px-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4 -mt-14 relative z-10">
             <div class="flex flex-col gap-3">
-                <img src="{{ $avatarPath }}"
-                     alt="{{ $user->name }}"
-                     class="w-28 h-28 rounded-full object-cover border-4 border-[#E5ECE6] shadow-md bg-white" />
+                <div class="w-28 h-28 rounded-full overflow-hidden border-4 border-[#E5ECE6] shadow-md bg-[#E5E7EB]">
+                    <img src="{{ $avatarPath }}"
+                         alt="{{ $user->name }}"
+                         class="w-full h-full object-cover object-top scale-[2.1] translate-y-6" />
+                </div>
                 <div>
                     <h2 class="font-serif font-bold text-2xl text-[#1A1A1A]">{{ $user->name }}</h2>
                     <p class="text-xs text-[#787373]">{{ $user->isAdmin() ? 'Administrator' : 'Guru BK' }}</p>

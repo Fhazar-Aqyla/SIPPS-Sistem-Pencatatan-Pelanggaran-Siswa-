@@ -69,21 +69,21 @@
                             data: @js($angkatanX),
                             backgroundColor: '#FED000',
                             borderRadius: 99,
-                            barThickness: 10
+                            barThickness: 12
                         },
                         {
                             label: 'XI',
                             data: @js($angkatanXI),
                             backgroundColor: '#26652E',
                             borderRadius: 99,
-                            barThickness: 10
+                            barThickness: 12
                         },
                         {
                             label: 'XII',
                             data: @js($angkatanXII),
                             backgroundColor: '#1D4C23',
                             borderRadius: 99,
-                            barThickness: 10
+                            barThickness: 12
                         }
                     ]
                 },

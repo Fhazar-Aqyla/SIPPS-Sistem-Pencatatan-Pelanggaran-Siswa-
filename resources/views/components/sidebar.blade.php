@@ -136,9 +136,11 @@
     <a href="{{ route('profile.edit') }}"
        class="border-t border-[#DCE5DD] px-5 py-4 flex items-center justify-between gap-3 transition-colors {{ $isProfile ? 'bg-[#C7D4C2]' : 'hover:bg-[#E9F0EA]' }}">
         <div class="flex items-center gap-3 min-w-0">
-            <img src="{{ $avatarPath }}"
-                 alt="{{ $user?->name ?? 'Anggia Skyee' }}"
-                 class="w-10 h-10 rounded-full object-cover border border-[#DCE5DD] shrink-0 bg-white" />
+            <div class="w-10 h-10 rounded-full overflow-hidden border border-[#DCE5DD] shrink-0 bg-[#E5E7EB]">
+                <img src="{{ $avatarPath }}"
+                     alt="{{ $user?->name ?? 'Anggia Skyee' }}"
+                     class="w-full h-full object-cover object-top scale-[2.1] translate-y-2.5" />
+            </div>
             <div class="min-w-0">
                 <div class="font-serif font-semibold text-sm text-[#1A1A1A] truncate">
                     {{ $user?->name ?? 'Anggia Skyee' }}

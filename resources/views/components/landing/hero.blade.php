@@ -94,7 +94,7 @@
             <a href="{{ route('login') }}"
                class="inline-flex items-center gap-2.5 px-6 py-3 rounded-lg bg-[#FED000] hover:bg-[#ebbf00] text-[#1A1A1A] text-sm font-semibold shadow-md transition-all duration-150 hover:-translate-y-0.5">
                 <span>Mulai Sekarang</span>
-                <img src="{{ asset('images/landing/01-landing-page-icon-06.svg') }}" alt="" class="w-3 h-3" />
+                <img src="{{ asset('images/landing/01-landing-page-icon-06.svg') }}" alt="" class="w-3 h-3 rotate-45" />
             </a>
         </div>
     </div>
@@ -117,7 +117,7 @@
             <a href="#tentang"
                class="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-white/90 hover:text-[#FED000] transition-colors pb-0.5">
                 <span>Scroll Down</span>
-                <img src="{{ asset('images/landing/01-landing-page-icon-03.svg') }}" alt="" class="w-3 h-3.5" />
+                <img src="{{ asset('images/landing/01-landing-page-icon-03.svg') }}" alt="" class="w-3 h-3.5 rotate-180" />
             </a>
         </div>
     </div>
