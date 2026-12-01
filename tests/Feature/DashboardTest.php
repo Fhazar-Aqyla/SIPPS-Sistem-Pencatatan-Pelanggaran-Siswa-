@@ -42,7 +42,7 @@ class DashboardTest extends TestCase
             'status' => 'Selesai',
         ]);
 
-        $response = $this->actingAs($user)->get('/dashboard');
+        $response = $this->actingAs($user)->get('/dashboard?periode=hari_ini&tren_periode=30_hari&kategori_periode=semester&angkatan_periode=30_hari');
 
         $response->assertStatus(200);
         $response->assertSee('Dashboard');
@@ -52,5 +52,6 @@ class DashboardTest extends TestCase
         $response->assertSee('Pelanggaran Berdasarkan Angkatan');
         $response->assertSee('Aktivitas Pelanggaran Terbaru');
         $response->assertSee('Ahmad Rizky');
+        $response->assertSee('+100%');
     }
 }

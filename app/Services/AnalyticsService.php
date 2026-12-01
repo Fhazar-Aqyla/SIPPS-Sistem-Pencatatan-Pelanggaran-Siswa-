@@ -11,61 +11,135 @@ use Illuminate\Support\Collection;
 class AnalyticsService
 {
     /**
-     * Compute all real-time dashboard metrics and chart datasets from the database.
+     * Compute all real-time dashboard metrics, trend deltas, and chart datasets.
      *
      * @return array<string, mixed>
      */
-    public function getDashboardData(string $periode = 'hari_ini'): array
-    {
-        $startDate = match ($periode) {
-            '7_hari' => now()->subDays(6)->startOfDay(),
-            '30_hari' => now()->subDays(29)->startOfDay(),
-            'semua' => null,
-            default => now()->startOfDay(),
+    public function getDashboardData(
+        string $periode = 'hari_ini',
+        string $trenPeriode = '7_hari',
+        string $kategoriPeriode = '7_hari',
+        string $angkatanPeriode = '7_hari',
+    ): array {
+        [$currentStart, $prevStart, $prevEnd] = $this->resolveWindow($periode);
+
+        $pelanggaranCurrent = Pelanggaran::query()
+            ->when($currentStart, fn ($q) => $q->whereDate('tanggal_kejadian', '>=', $currentStart));
+        $pelanggaranPrev = Pelanggaran::query()
+            ->when($prevStart && $prevEnd, fn ($q) => $q->whereBetween('tanggal_kejadian', [$prevStart->toDateString(), $prevEnd->toDateString()]));
+
+        $pembinaanCurrent = Pembinaan::query()
+            ->when($currentStart, fn ($q) => $q->whereDate('tanggal_pembinaan', '>=', $currentStart));
+        $pembinaanPrev = Pembinaan::query()
+            ->when($prevStart && $prevEnd, fn ($q) => $q->whereBetween('tanggal_pembinaan', [$prevStart->toDateString(), $prevEnd->toDateString()]));
+
+        $totalPelanggaran = (clone $pelanggaranCurrent)->count();
+        $prevPelanggaran = $prevStart ? (clone $pelanggaranPrev)->count() : 0;
+
+        $siswaTerlibat = (clone $pelanggaranCurrent)->distinct('siswa_id')->count('siswa_id');
+        $prevSiswaTerlibat = $prevStart ? (clone $pelanggaranPrev)->distinct('siswa_id')->count('siswa_id') : 0;
+
+        $kategoriAktif = KategoriPelanggaran::where('aktif', true)->count();
+        $kategoriTerpakai = (clone $pelanggaranCurrent)->distinct('kategori_id')->count('kategori_id');
+        $prevKategoriTerpakai = $prevStart ? (clone $pelanggaranPrev)->distinct('kategori_id')->count('kategori_id') : 0;
+
+        $pembinaanTercatat = (clone $pembinaanCurrent)->count();
+        $prevPembinaan = $prevStart ? (clone $pembinaanPrev)->count() : 0;
+
+        $deltaLabel = match ($periode) {
+            '7_hari' => 'vs 7 hari lalu',
+            '30_hari' => 'vs 30 hari lalu',
+            'semua' => 'total akumulasi',
+            default => 'yesterday',
         };
 
-        $pelanggaranQuery = Pelanggaran::query()
-            ->when($startDate, fn ($q) => $q->whereDate('tanggal_kejadian', '>=', $startDate));
+        $deltas = [
+            'pelanggaran' => $this->formatDelta($totalPelanggaran, $prevPelanggaran),
+            'siswa' => $this->formatDelta($siswaTerlibat, $prevSiswaTerlibat),
+            'kategori' => $this->formatDelta($kategoriTerpakai, $prevKategoriTerpakai),
+            'pembinaan' => $this->formatDelta($pembinaanTercatat, $prevPembinaan),
+            'label' => $deltaLabel,
+        ];
 
-        $pembinaanQuery = Pembinaan::query()
-            ->when($startDate, fn ($q) => $q->whereDate('tanggal_pembinaan', '>=', $startDate));
+        // Tren Pelanggaran line chart
+        $trendDays = $trenPeriode === '30_hari' ? 30 : 7;
+        $trendStart = now()->subDays($trendDays - 1)->startOfDay();
+        $trendRecords = Pelanggaran::whereDate('tanggal_kejadian', '>=', $trendStart)->get();
 
-        $totalPelanggaran = (clone $pelanggaranQuery)->count();
-        $siswaTerlibat = (clone $pelanggaranQuery)->distinct('siswa_id')->count('siswa_id');
-        $kategoriAktif = KategoriPelanggaran::where('aktif', true)->count();
-        $pembinaanTercatat = (clone $pembinaanQuery)->count();
-
-        // 7-day trend (Senin..Minggu or last 7 days with Indonesian day names)
         $trendLabels = [];
         $trendData = [];
+        if ($trendDays === 7) {
+            for ($i = 6; $i >= 0; $i--) {
+                $date = now()->subDays($i);
+                $dateStr = $date->toDateString();
+                $trendLabels[] = ucfirst($date->locale('id')->translatedFormat('l'));
+                $trendData[] = $trendRecords->filter(
+                    fn (Pelanggaran $p) => Carbon::parse($p->tanggal_kejadian)->toDateString() === $dateStr
+                )->count();
+            }
+        } else {
+            for ($i = 29; $i >= 0; $i--) {
+                $date = now()->subDays($i);
+                $dateStr = $date->toDateString();
+                $trendLabels[] = $date->format('d/m');
+                $trendData[] = $trendRecords->filter(
+                    fn (Pelanggaran $p) => Carbon::parse($p->tanggal_kejadian)->toDateString() === $dateStr
+                )->count();
+            }
+        }
+
+        // Angkatan grouped bar chart
+        $angkatanDays = $angkatanPeriode === '30_hari' ? 30 : 7;
+        $angkatanStart = now()->subDays($angkatanDays - 1)->startOfDay();
+        $angkatanRecords = Pelanggaran::with('siswa.kelas')
+            ->whereDate('tanggal_kejadian', '>=', $angkatanStart)
+            ->get();
+
+        $angkatanLabels = [];
         $angkatanX = [];
         $angkatanXI = [];
         $angkatanXII = [];
 
-        $recent7Days = Pelanggaran::with('siswa.kelas')
-            ->whereDate('tanggal_kejadian', '>=', now()->subDays(6)->startOfDay())
-            ->get();
+        if ($angkatanDays === 7) {
+            for ($i = 6; $i >= 0; $i--) {
+                $date = now()->subDays($i);
+                $dateStr = $date->toDateString();
+                $dayRecords = $angkatanRecords->filter(
+                    fn (Pelanggaran $p) => Carbon::parse($p->tanggal_kejadian)->toDateString() === $dateStr
+                );
 
-        for ($i = 6; $i >= 0; $i--) {
-            $date = now()->subDays($i);
-            $dateStr = $date->toDateString();
-            $dayName = ucfirst($date->locale('id')->translatedFormat('l'));
+                $angkatanLabels[] = ucfirst($date->locale('id')->translatedFormat('l'));
+                $angkatanX[] = $dayRecords->filter(fn (Pelanggaran $p) => $p->siswa?->kelas?->tingkat === 'X')->count();
+                $angkatanXI[] = $dayRecords->filter(fn (Pelanggaran $p) => $p->siswa?->kelas?->tingkat === 'XI')->count();
+                $angkatanXII[] = $dayRecords->filter(fn (Pelanggaran $p) => $p->siswa?->kelas?->tingkat === 'XII')->count();
+            }
+        } else {
+            // 4 weekly buckets
+            for ($w = 3; $w >= 0; $w--) {
+                $end = now()->subDays($w * 7)->endOfDay();
+                $start = now()->subDays(($w * 7) + 6)->startOfDay();
+                $weekRecords = $angkatanRecords->filter(function (Pelanggaran $p) use ($start, $end) {
+                    $d = Carbon::parse($p->tanggal_kejadian);
 
-            $dayRecords = $recent7Days->filter(
-                fn (Pelanggaran $p) => Carbon::parse($p->tanggal_kejadian)->toDateString() === $dateStr
-            );
+                    return $d->between($start, $end);
+                });
 
-            $trendLabels[] = $dayName;
-            $trendData[] = $dayRecords->count();
-            $angkatanX[] = $dayRecords->filter(fn (Pelanggaran $p) => $p->siswa?->kelas?->tingkat === 'X')->count();
-            $angkatanXI[] = $dayRecords->filter(fn (Pelanggaran $p) => $p->siswa?->kelas?->tingkat === 'XI')->count();
-            $angkatanXII[] = $dayRecords->filter(fn (Pelanggaran $p) => $p->siswa?->kelas?->tingkat === 'XII')->count();
+                $angkatanLabels[] = 'Minggu '.(4 - $w);
+                $angkatanX[] = $weekRecords->filter(fn (Pelanggaran $p) => $p->siswa?->kelas?->tingkat === 'X')->count();
+                $angkatanXI[] = $weekRecords->filter(fn (Pelanggaran $p) => $p->siswa?->kelas?->tingkat === 'XI')->count();
+                $angkatanXII[] = $weekRecords->filter(fn (Pelanggaran $p) => $p->siswa?->kelas?->tingkat === 'XII')->count();
+            }
         }
 
-        // Top 5 violation categories (last 7 days or overall if empty)
+        // Top 5 violation categories
+        $kategoriDays = match ($kategoriPeriode) {
+            '30_hari' => 30,
+            'semester' => 180,
+            default => 7,
+        };
         /** @var Collection<int, KategoriPelanggaran> $kategoriTerbanyak */
-        $kategoriTerbanyak = KategoriPelanggaran::withCount(['pelanggaran' => function ($q) {
-            $q->whereDate('tanggal_kejadian', '>=', now()->subDays(30));
+        $kategoriTerbanyak = KategoriPelanggaran::withCount(['pelanggaran' => function ($q) use ($kategoriDays) {
+            $q->whereDate('tanggal_kejadian', '>=', now()->subDays($kategoriDays - 1));
         }])
             ->orderByDesc('pelanggaran_count')
             ->take(5)
@@ -87,12 +161,17 @@ class AnalyticsService
 
         return [
             'periode' => $periode,
+            'trenPeriode' => $trenPeriode,
+            'kategoriPeriode' => $kategoriPeriode,
+            'angkatanPeriode' => $angkatanPeriode,
             'totalPelanggaran' => $totalPelanggaran,
             'siswaTerlibat' => $siswaTerlibat,
             'kategoriAktif' => $kategoriAktif,
             'pembinaanTercatat' => $pembinaanTercatat,
+            'deltas' => $deltas,
             'trendLabels' => $trendLabels,
             'trendData' => $trendData,
+            'angkatanLabels' => $angkatanLabels,
             'angkatanX' => $angkatanX,
             'angkatanXI' => $angkatanXI,
             'angkatanXII' => $angkatanXII,
@@ -102,6 +181,38 @@ class AnalyticsService
             'pembinaanSelesai' => $pembinaanSelesai,
             'pembinaanTindakLanjut' => $pembinaanTindakLanjut,
             'aktivitasTerbaru' => $aktivitasTerbaru,
+        ];
+    }
+
+    /**
+     * @return array{0: ?Carbon, 1: ?Carbon, 2: ?Carbon}
+     */
+    private function resolveWindow(string $periode): array
+    {
+        return match ($periode) {
+            '7_hari' => [now()->subDays(6)->startOfDay(), now()->subDays(13)->startOfDay(), now()->subDays(7)->endOfDay()],
+            '30_hari' => [now()->subDays(29)->startOfDay(), now()->subDays(59)->startOfDay(), now()->subDays(30)->endOfDay()],
+            'semua' => [null, null, null],
+            default => [now()->startOfDay(), now()->subDay()->startOfDay(), now()->subDay()->endOfDay()],
+        };
+    }
+
+    /**
+     * @return array{text: string, positive: bool}
+     */
+    private function formatDelta(int $current, int $previous): array
+    {
+        if ($previous === 0) {
+            $pct = $current > 0 ? 100 : 0;
+        } else {
+            $pct = (int) round((($current - $previous) / $previous) * 100);
+        }
+
+        $sign = $pct >= 0 ? '+' : '';
+
+        return [
+            'text' => "{$sign}{$pct}%",
+            'positive' => $pct >= 0,
         ];
     }
 }

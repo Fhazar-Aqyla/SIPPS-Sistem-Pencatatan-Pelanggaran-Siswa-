@@ -3,6 +3,9 @@
         openCatatPelanggaran: false,
         openTambahSiswa: false,
         openCatatPembinaan: false,
+        openEditPelanggaran: false,
+        editAction: '',
+        editData: { kategori_id: '', tanggal_kejadian: '', deskripsi: '' },
         init() {
             this.initTrendChart();
             this.initAngkatanChart();
@@ -59,10 +62,32 @@
             if (!canvas || !window.Chart) return;
             const ctx = canvas.getContext('2d');
 
+            const trackPlugin = {
+                id: 'angkatanPillTracks',
+                beforeDatasetsDraw(chart) {
+                    const { ctx: c, chartArea } = chart;
+                    const metas = [0, 1, 2].map(i => chart.getDatasetMeta(i)).filter(m => m && m.data);
+                    c.save();
+                    c.fillStyle = '#F3F5F3';
+                    metas.forEach(meta => {
+                        meta.data.forEach(bar => {
+                            const w = bar.width || 12;
+                            const x = bar.x - w / 2;
+                            const top = chartArea.top;
+                            const h = chartArea.bottom - top;
+                            c.beginPath();
+                            c.roundRect(x, top, w, h, 99);
+                            c.fill();
+                        });
+                    });
+                    c.restore();
+                }
+            };
+
             new window.Chart(ctx, {
                 type: 'bar',
                 data: {
-                    labels: @js($trendLabels),
+                    labels: @js($angkatanLabels),
                     datasets: [
                         {
                             label: 'X',
@@ -87,6 +112,7 @@
                         }
                     ]
                 },
+                plugins: [trackPlugin],
                 options: {
                     responsive: true,
                     maintainAspectRatio: false,
@@ -117,9 +143,12 @@
         <!-- Top Period Filter + Quick Actions Bar -->
         <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
             <form method="GET" action="{{ route('dashboard') }}">
+                <input type="hidden" name="tren_periode" value="{{ $trenPeriode }}">
+                <input type="hidden" name="kategori_periode" value="{{ $kategoriPeriode }}">
+                <input type="hidden" name="angkatan_periode" value="{{ $angkatanPeriode }}">
                 <select name="periode"
                         onchange="this.form.submit()"
-                        class="h-10 px-4 rounded-full bg-[#EFF3EF] border border-[#DCE5DD] text-xs font-semibold text-[#26652E] outline-none">
+                        class="h-10 px-4 rounded-full bg-[#EFF3EF] border border-[#DCE5DD] text-xs font-semibold text-[#26652E] outline-none cursor-pointer">
                     <option value="hari_ini" @selected($periode === 'hari_ini')>Periode: Hari Ini</option>
                     <option value="7_hari" @selected($periode === '7_hari')>Periode: 7 Hari Terakhir</option>
                     <option value="30_hari" @selected($periode === '30_hari')>Periode: 30 Hari Terakhir</option>
@@ -162,8 +191,8 @@
                         </svg>
                     </div>
                     <div class="text-right text-[11px] leading-tight">
-                        <div class="font-semibold text-white">Real-time</div>
-                        <div class="text-white/75">sesuai filter</div>
+                        <div class="font-semibold text-white">{{ $deltas['pelanggaran']['text'] }}</div>
+                        <div class="text-white/75">{{ $deltas['label'] }}</div>
                     </div>
                 </div>
                 <div class="mt-4">
@@ -181,8 +210,8 @@
                         </svg>
                     </div>
                     <div class="text-right text-[11px] leading-tight">
-                        <div class="font-semibold text-[#26652E]">Siswa unik</div>
-                        <div class="text-[#787373]">terdata</div>
+                        <div class="font-semibold {{ $deltas['siswa']['positive'] ? 'text-[#DC2626]' : 'text-[#16A34A]' }}">{{ $deltas['siswa']['text'] }}</div>
+                        <div class="text-[#787373]">{{ $deltas['label'] }}</div>
                     </div>
                 </div>
                 <div class="mt-4">
@@ -200,8 +229,8 @@
                         </svg>
                     </div>
                     <div class="text-right text-[11px] leading-tight">
-                        <div class="font-semibold text-[#26652E]">Master aktif</div>
-                        <div class="text-[#787373]">tata tertib</div>
+                        <div class="font-semibold text-[#16A34A]">{{ $deltas['kategori']['text'] }}</div>
+                        <div class="text-[#787373]">{{ $deltas['label'] }}</div>
                     </div>
                 </div>
                 <div class="mt-4">
@@ -219,8 +248,8 @@
                         </svg>
                     </div>
                     <div class="text-right text-[11px] leading-tight">
-                        <div class="font-semibold text-[#16A34A]">Coaching</div>
-                        <div class="text-[#787373]">sesuai filter</div>
+                        <div class="font-semibold text-[#16A34A]">{{ $deltas['pembinaan']['text'] }}</div>
+                        <div class="text-[#787373]">{{ $deltas['label'] }}</div>
                     </div>
                 </div>
                 <div class="mt-4">
@@ -233,11 +262,19 @@
         <!-- Middle Row: Tren Pelanggaran (Line) + Kategori Pelanggaran Terbanyak -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 mb-6">
             <div class="lg:col-span-7 bg-white rounded-3xl border border-[#DCE5DD] p-6 shadow-xs">
-                <div class="flex items-center justify-between gap-3 mb-5">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
                     <h2 class="font-serif font-bold text-xl text-[#1A1A1A]">Tren Pelanggaran</h2>
-                    <span class="px-4 py-1.5 rounded-full bg-[#EFF3EF] text-xs font-semibold text-[#26652E]">
-                        Periode: 7 Hari Terakhir
-                    </span>
+                    <form method="GET" action="{{ route('dashboard') }}">
+                        <input type="hidden" name="periode" value="{{ $periode }}">
+                        <input type="hidden" name="kategori_periode" value="{{ $kategoriPeriode }}">
+                        <input type="hidden" name="angkatan_periode" value="{{ $angkatanPeriode }}">
+                        <select name="tren_periode"
+                                onchange="this.form.submit()"
+                                class="h-9 px-4 rounded-full bg-[#EFF3EF] text-xs font-semibold text-[#26652E] outline-none cursor-pointer">
+                            <option value="7_hari" @selected($trenPeriode === '7_hari')>Periode: 7 Hari Terakhir</option>
+                            <option value="30_hari" @selected($trenPeriode === '30_hari')>Periode: 30 Hari Terakhir</option>
+                        </select>
+                    </form>
                 </div>
                 <div class="h-60 w-full">
                     <canvas id="dashboardTrendChart"></canvas>
@@ -246,8 +283,20 @@
 
             <div class="lg:col-span-5 bg-white rounded-3xl border border-[#DCE5DD] p-6 flex flex-col justify-between shadow-xs">
                 <div>
-                    <div class="flex items-center justify-between gap-2 mb-5">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
                         <h2 class="font-serif font-bold text-xl text-[#1A1A1A]">Kategori Pelanggaran Terbanyak</h2>
+                        <form method="GET" action="{{ route('dashboard') }}">
+                            <input type="hidden" name="periode" value="{{ $periode }}">
+                            <input type="hidden" name="tren_periode" value="{{ $trenPeriode }}">
+                            <input type="hidden" name="angkatan_periode" value="{{ $angkatanPeriode }}">
+                            <select name="kategori_periode"
+                                    onchange="this.form.submit()"
+                                    class="h-8 px-3.5 rounded-full bg-[#EFF3EF] text-[11px] font-semibold text-[#26652E] outline-none cursor-pointer">
+                                <option value="7_hari" @selected($kategoriPeriode === '7_hari')>Periode: 7 Hari Terakhir</option>
+                                <option value="30_hari" @selected($kategoriPeriode === '30_hari')>Periode: 30 Hari Terakhir</option>
+                                <option value="semester" @selected($kategoriPeriode === 'semester')>Periode: Semester</option>
+                            </select>
+                        </form>
                     </div>
 
                     <div class="space-y-4">
@@ -283,17 +332,14 @@
 
                 <div class="my-6 flex items-center justify-center">
                     <div class="relative w-60 h-52">
-                        <!-- Large Yellow Circle -->
                         <div class="absolute top-0 left-2 w-36 h-36 rounded-full bg-[#FED000] text-[#1A1A1A] flex flex-col items-center justify-center text-center shadow-sm">
                             <span class="font-serif font-bold text-3xl leading-none">{{ $pembinaanTotalAll }}</span>
                             <span class="text-[11px] font-medium leading-tight mt-1">Pembinaan<br>tercatat</span>
                         </div>
-                        <!-- Medium Green Circle -->
                         <div class="absolute top-12 right-1 w-28 h-28 rounded-full bg-[#26652E] text-white border-4 border-white flex flex-col items-center justify-center text-center shadow-sm">
                             <span class="font-serif font-bold text-2xl leading-none">{{ $pembinaanSelesai }}</span>
                             <span class="text-[11px] leading-tight mt-0.5">Selesai</span>
                         </div>
-                        <!-- Small Dark Green Circle -->
                         <div class="absolute bottom-0 left-16 w-22 h-22 rounded-full bg-[#1D4C23] text-white border-4 border-white flex flex-col items-center justify-center text-center shadow-sm">
                             <span class="font-serif font-bold text-xl leading-none">{{ $pembinaanTindakLanjut }}</span>
                             <span class="text-[10px] leading-tight mt-0.5">Tindak<br>lanjut</span>
@@ -308,11 +354,19 @@
             </div>
 
             <div class="lg:col-span-8 bg-white rounded-3xl border border-[#DCE5DD] p-6 shadow-xs">
-                <div class="flex items-center justify-between gap-3 mb-4">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
                     <h2 class="font-serif font-bold text-xl text-[#1A1A1A]">Pelanggaran Berdasarkan Angkatan</h2>
-                    <span class="px-4 py-1.5 rounded-full bg-[#EFF3EF] text-xs font-semibold text-[#26652E]">
-                        Periode: 7 Hari Terakhir
-                    </span>
+                    <form method="GET" action="{{ route('dashboard') }}">
+                        <input type="hidden" name="periode" value="{{ $periode }}">
+                        <input type="hidden" name="tren_periode" value="{{ $trenPeriode }}">
+                        <input type="hidden" name="kategori_periode" value="{{ $kategoriPeriode }}">
+                        <select name="angkatan_periode"
+                                onchange="this.form.submit()"
+                                class="h-9 px-4 rounded-full bg-[#EFF3EF] text-xs font-semibold text-[#26652E] outline-none cursor-pointer">
+                            <option value="7_hari" @selected($angkatanPeriode === '7_hari')>Periode: 7 Hari Terakhir</option>
+                            <option value="30_hari" @selected($angkatanPeriode === '30_hari')>Periode: 30 Hari Terakhir</option>
+                        </select>
+                    </form>
                 </div>
                 <div class="h-60 w-full">
                     <canvas id="dashboardAngkatanChart"></canvas>
@@ -363,6 +417,22 @@
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
                                             </svg>
                                         </a>
+                                        <button @click="
+                                                    editAction = '{{ route('pelanggaran.update', $pel) }}';
+                                                    editData = {
+                                                        kategori_id: '{{ $pel->kategori_id }}',
+                                                        tanggal_kejadian: '{{ $pel->tanggal_kejadian?->toDateString() }}',
+                                                        deskripsi: @js($pel->deskripsi)
+                                                    };
+                                                    openEditPelanggaran = true;
+                                                "
+                                                type="button"
+                                                title="Edit Pelanggaran"
+                                                class="w-8 h-8 rounded-lg bg-[#16A34A] hover:bg-[#15803D] text-white flex items-center justify-center cursor-pointer">
+                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                                            </svg>
+                                        </button>
                                     </div>
                                 </td>
                             </tr>
@@ -492,6 +562,33 @@
                 <div class="flex justify-end gap-2 pt-2">
                     <button @click="openCatatPembinaan = false" type="button" class="px-4 py-2.5 rounded-xl border border-[#DCE5DD] text-xs font-semibold text-[#787373]">Batal</button>
                     <button type="submit" class="px-5 py-2.5 rounded-xl bg-[#FED000] text-[#1A1A1A] text-xs font-semibold cursor-pointer">Simpan</button>
+                </div>
+            </form>
+        </x-ui.modal>
+
+        <x-ui.modal name="openEditPelanggaran" title="Edit Pelanggaran">
+            <form method="POST" :action="editAction" class="space-y-4">
+                @csrf
+                @method('PUT')
+                <div>
+                    <label class="block text-xs font-medium text-[#787373] mb-1.5">Kategori Pelanggaran *</label>
+                    <select name="kategori_id" x-model="editData.kategori_id" required class="w-full h-11 px-4 rounded-xl bg-[#F5F7F5] border border-[#DCE5DD] text-sm outline-none">
+                        @foreach($kategoriOptions as $kat)
+                            <option value="{{ $kat->id }}">{{ $kat->nama }} ({{ $kat->poin }} Poin)</option>
+                        @endforeach
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-[#787373] mb-1.5">Tanggal Kejadian *</label>
+                    <input type="date" name="tanggal_kejadian" x-model="editData.tanggal_kejadian" required class="w-full h-11 px-4 rounded-xl bg-[#F5F7F5] border border-[#DCE5DD] text-sm outline-none" />
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-[#787373] mb-1.5">Deskripsi Kejadian *</label>
+                    <textarea name="deskripsi" x-model="editData.deskripsi" rows="3" required class="w-full p-3.5 rounded-xl bg-[#F5F7F5] border border-[#DCE5DD] text-sm outline-none"></textarea>
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button @click="openEditPelanggaran = false" type="button" class="px-4 py-2.5 rounded-xl border border-[#DCE5DD] text-xs font-semibold text-[#787373]">Batal</button>
+                    <button type="submit" class="px-5 py-2.5 rounded-xl bg-[#FED000] text-[#1A1A1A] text-xs font-semibold cursor-pointer">Perbarui</button>
                 </div>
             </form>
         </x-ui.modal>

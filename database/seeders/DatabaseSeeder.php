@@ -129,10 +129,19 @@ class DatabaseSeeder extends Seeder
             ];
 
             $pelanggaranList = [];
-            for ($i = 0; $i < 36; $i++) {
+            for ($i = 0; $i < 42; $i++) {
                 $siswa = $siswaModels[$i % count($siswaModels)];
                 $kategori = $kategoriModels[$i % count($kategoriModels)];
-                $daysAgo = $i < 8 ? 0 : ($i % 25);
+                // Distribute across today, yesterday, last 7 days, and Jul-Nov academic semester
+                $daysAgo = match (true) {
+                    $i < 7 => 0,
+                    $i < 12 => 1,
+                    $i < 22 => ($i % 6) + 1,
+                    $i < 27 => 18,
+                    $i < 32 => 45,
+                    $i < 37 => 78,
+                    default => 120,
+                };
 
                 $pelanggaranList[] = Pelanggaran::create([
                     'siswa_id' => $siswa->id,
