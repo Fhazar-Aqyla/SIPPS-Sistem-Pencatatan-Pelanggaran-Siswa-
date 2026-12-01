@@ -5,9 +5,14 @@ use App\Http\Controllers\Auth\PasswordResetController;
 use App\Http\Controllers\LandingPageController;
 use App\Http\Controllers\Master\KategoriPelanggaranController;
 use App\Http\Controllers\Master\KelasController;
+use App\Http\Controllers\PelanggaranController;
+use App\Http\Controllers\PelanggaranExportController;
+use App\Http\Controllers\PembinaanController;
+use App\Http\Controllers\PerkembanganController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\SiswaController;
 use App\Http\Controllers\SiswaImportController;
+use App\Http\Controllers\TindakLanjutController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', LandingPageController::class)->name('landing');
@@ -48,4 +53,16 @@ Route::middleware('auth')->group(function () {
     Route::get('/siswa/import/template', [SiswaImportController::class, 'template'])->name('siswa.import.template');
     Route::post('/siswa/import', [SiswaImportController::class, 'store'])->name('siswa.import');
     Route::resource('siswa', SiswaController::class)->except(['create', 'edit']);
+
+    Route::get('/pelanggaran/export/excel', [PelanggaranExportController::class, 'exportExcel'])->name('pelanggaran.export.excel');
+    Route::get('/pelanggaran/export/pdf', [PelanggaranExportController::class, 'exportPdf'])->name('pelanggaran.export.pdf');
+    Route::post('/pelanggaran/import', [PelanggaranExportController::class, 'import'])->name('pelanggaran.import');
+    Route::resource('pelanggaran', PelanggaranController::class)->except(['create', 'edit']);
+
+    Route::get('/pembinaan/export/excel', [PembinaanController::class, 'exportExcel'])->name('pembinaan.export.excel');
+    Route::get('/pembinaan/{pembinaan}/surat-panggilan', [PembinaanController::class, 'suratPanggilanPdf'])->name('pembinaan.surat-panggilan');
+    Route::resource('pembinaan', PembinaanController::class)->except(['create', 'edit']);
+
+    Route::resource('tindak-lanjut', TindakLanjutController::class)->only(['index', 'store', 'show', 'update']);
+    Route::resource('perkembangan', PerkembanganController::class)->only(['index', 'store', 'show', 'update']);
 });
