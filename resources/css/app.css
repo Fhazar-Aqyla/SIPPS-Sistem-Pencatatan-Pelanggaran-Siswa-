@@ -1,15 +1,19 @@
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap');
 @import 'tailwindcss';
 
 @theme {
     --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    --font-serif: 'Lora', Georgia, Cambria, 'Times New Roman', Times, serif;
 
-    /* SIPPS Official Brand Colors */
+    /* SIPPS Official Brand Colors (Verified from Figma) */
     --color-primary-normal: #26652E;
     --color-primary-light: #E9F0EA;
     --color-primary-light-hover: #DEE8E0;
     --color-primary-active: #BCCFBE;
     --color-primary-dark: #1D4C23;
+
+    --color-sage-canvas: #E5ECE6;
+    --color-sidebar-bg: #F5F7F5;
 
     --color-accent-gold: #FED000;
     --color-black-main: #1A1A1A;
@@ -31,7 +35,7 @@
     body {
         font-family: var(--font-sans);
         color: var(--color-black-main);
-        background-color: var(--color-white-second);
+        background-color: var(--color-sage-canvas);
         -webkit-font-smoothing: antialiased;
     }
 }
