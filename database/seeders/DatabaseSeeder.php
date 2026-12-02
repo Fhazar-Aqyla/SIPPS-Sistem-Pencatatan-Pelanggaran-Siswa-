@@ -18,10 +18,10 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         $guruBk = User::firstOrCreate(
-            ['username' => 'anggiaskyee'],
+            ['username' => 'gurubk'],
             [
-                'name' => 'Anggia Skyee',
-                'email' => 'anggiaskyee.smkpgri@tlgsr.ac.id',
+                'name' => 'Guru BK SMK PGRI Telagasari',
+                'email' => 'gurubk@smkpgritelagasari.sch.id',
                 'password' => Hash::make('password123'),
                 'role' => 'guru_bk',
                 'foto' => 'images/app/avatar-anggia.png',

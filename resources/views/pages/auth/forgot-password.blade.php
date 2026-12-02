@@ -1,6 +1,6 @@
 @extends('layouts.auth')
 
-@section('title', 'Verifikasi Email — SIPPS')
+@section('title', 'Verifikasi Email | SIPPS')
 @section('back_url', route('login'))
 @section('back_label', 'Kembali ke Login')
 @section('illustration', asset('images/auth/forgot-password-illustration.png'))

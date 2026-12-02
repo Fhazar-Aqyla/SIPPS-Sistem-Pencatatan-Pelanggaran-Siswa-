@@ -125,8 +125,8 @@ Menyimpan akun pengguna sistem (Guru BK dan Administrator).
 | Nama Kolom | Tipe Data | Modifiers | Keterangan |
 | :--- | :--- | :--- | :--- |
 | `id` | `BIGINT UNSIGNED` | `AUTO_INCREMENT, PRIMARY KEY` | ID Pengguna |
-| `name` | `VARCHAR(150)` | `NOT NULL` | Nama lengkap (contoh: "Anggia Skyee, S.Pd.") |
-| `username` | `VARCHAR(50)` | `UNIQUE, NOT NULL` | Username untuk login (misal: "anggiaskyee") |
+| `name` | `VARCHAR(150)` | `NOT NULL` | Nama lengkap (contoh: "Guru BK SMK PGRI Telagasari") |
+| `username` | `VARCHAR(50)` | `UNIQUE, NOT NULL` | Username untuk login (misal: "gurubk") |
 | `email` | `VARCHAR(100)` | `UNIQUE, NOT NULL` | Email resmi untuk pemulihan password |
 | `password` | `VARCHAR(255)` | `NOT NULL` | Hash password (Argon2id/Bcrypt) |
 | `role` | `VARCHAR(30)` | `DEFAULT 'guru_bk'` | Peran pengguna (`guru_bk`, `admin`, `guru`) |
@@ -353,9 +353,9 @@ class Pelanggaran extends Model
 ### 4.1 Akun Default Guru BK
 ```php
 User::create([
-    'name'     => 'Anggia Skyee, S.Pd.',
-    'username' => 'anggiaskyee',
-    'email'    => 'bk.smkpgri@example.sch.id',
+    'name'     => 'Guru BK SMK PGRI Telagasari',
+    'username' => 'gurubk',
+    'email'    => 'gurubk@smkpgritelagasari.sch.id',
     'password' => bcrypt('password123'),
     'role'     => 'guru_bk',
 ]);

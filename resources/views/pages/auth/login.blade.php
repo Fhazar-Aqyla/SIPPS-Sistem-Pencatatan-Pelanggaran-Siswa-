@@ -1,6 +1,6 @@
 @extends('layouts.auth')
 
-@section('title', 'Login Guru BK — SIPPS')
+@section('title', 'Login Guru BK | SIPPS')
 @section('back_url', route('landing'))
 @section('back_label', 'Kembali ke Beranda')
 @section('illustration', asset('images/auth/login-illustration.png'))

@@ -1,13 +1,13 @@
 @extends('layouts.public')
 
-@section('title', 'SIPPS — Sistem Pencatatan Pelanggaran Siswa | SMK PGRI Telagasari')
+@section('title', 'SIPPS | Sistem Pencatatan Pelanggaran Siswa | SMK PGRI Telagasari')
 
 @section('content')
-    <!-- Hero Section with Integrated Top Navbar -->
-    @include('components.landing.hero')
-
-    <!-- Secondary Sticky Navigation Bar -->
+    <!-- Single Adaptive Sticky Navigation Bar -->
     @include('components.landing.navbar')
+
+    <!-- Hero Section -->
+    @include('components.landing.hero')
 
     <main class="flex-1">
         <!-- // TENTANG KAMI -->

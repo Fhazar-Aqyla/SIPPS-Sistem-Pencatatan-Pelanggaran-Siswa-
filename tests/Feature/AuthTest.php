@@ -26,12 +26,12 @@ class AuthTest extends TestCase
     public function test_user_can_login_with_username_and_password(): void
     {
         $user = User::factory()->create([
-            'username' => 'anggiaskyee',
+            'username' => 'gurubk',
             'password' => Hash::make('password123'),
         ]);
 
         $response = $this->post('/login', [
-            'username' => 'anggiaskyee',
+            'username' => 'gurubk',
             'password' => 'password123',
         ]);
 
@@ -42,19 +42,19 @@ class AuthTest extends TestCase
     public function test_login_is_rate_limited_after_five_failed_attempts(): void
     {
         User::factory()->create([
-            'username' => 'anggiaskyee',
+            'username' => 'gurubk',
             'password' => Hash::make('password123'),
         ]);
 
         for ($i = 0; $i < 5; $i++) {
             $this->post('/login', [
-                'username' => 'anggiaskyee',
+                'username' => 'gurubk',
                 'password' => 'wrong-password',
             ])->assertSessionHasErrors('username');
         }
 
         $response = $this->post('/login', [
-            'username' => 'anggiaskyee',
+            'username' => 'gurubk',
             'password' => 'wrong-password',
         ]);
 
@@ -67,7 +67,7 @@ class AuthTest extends TestCase
         Notification::fake();
 
         $user = User::factory()->create([
-            'email' => 'anggiaskyee.smkpgri@tlgsr.ac.id',
+            'email' => 'gurubk@smkpgritelagasari.sch.id',
             'password' => Hash::make('oldpassword'),
         ]);
 

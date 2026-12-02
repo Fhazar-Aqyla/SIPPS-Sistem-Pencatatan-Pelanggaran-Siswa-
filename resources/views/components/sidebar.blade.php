@@ -138,12 +138,12 @@
         <div class="flex items-center gap-3 min-w-0">
             <div class="w-10 h-10 rounded-full overflow-hidden border border-[#DCE5DD] shrink-0 bg-[#E5E7EB]">
                 <img src="{{ $avatarPath }}"
-                     alt="{{ $user?->name ?? 'Anggia Skyee' }}"
+                     alt="{{ $user?->name ?? 'Guru BK SMK PGRI Telagasari' }}"
                      class="w-full h-full object-cover object-top scale-[2.1] translate-y-2.5" />
             </div>
             <div class="min-w-0">
                 <div class="font-serif font-semibold text-sm text-[#1A1A1A] truncate">
-                    {{ $user?->name ?? 'Anggia Skyee' }}
+                    {{ $user?->name ?? 'Guru BK SMK PGRI Telagasari' }}
                 </div>
                 <div class="text-[11px] text-[#787373]">
                     {{ $user?->isAdmin() ? 'Administrator' : 'Guru BK' }}

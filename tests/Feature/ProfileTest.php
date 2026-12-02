@@ -14,8 +14,8 @@ class ProfileTest extends TestCase
     public function test_authenticated_user_can_view_and_update_profile(): void
     {
         $user = User::factory()->create([
-            'name' => 'Anggia Skyee',
-            'email' => 'anggia@example.sch.id',
+            'name' => 'Guru BK SMK PGRI Telagasari',
+            'email' => 'gurubk@smkpgritelagasari.sch.id',
             'password' => Hash::make('password123'),
         ]);
 
@@ -23,19 +23,19 @@ class ProfileTest extends TestCase
             ->get('/profile')
             ->assertStatus(200)
             ->assertSee('Profile Guru')
-            ->assertSee('Anggia Skyee');
+            ->assertSee('Guru BK SMK PGRI Telagasari');
 
         $this->actingAs($user)
             ->patch('/profile', [
-                'name' => 'Anggia Skyee, S.Pd.',
-                'email' => 'anggia.baru@example.sch.id',
+                'name' => 'Guru BK SMK PGRI Telagasari, S.Pd.',
+                'email' => 'gurubk.baru@smkpgritelagasari.sch.id',
             ])
             ->assertRedirect();
 
         $this->assertDatabaseHas('users', [
             'id' => $user->id,
-            'name' => 'Anggia Skyee, S.Pd.',
-            'email' => 'anggia.baru@example.sch.id',
+            'name' => 'Guru BK SMK PGRI Telagasari, S.Pd.',
+            'email' => 'gurubk.baru@smkpgritelagasari.sch.id',
         ]);
     }
 

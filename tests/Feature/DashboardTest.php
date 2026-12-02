@@ -22,7 +22,7 @@ class DashboardTest extends TestCase
 
     public function test_dashboard_renders_real_database_aggregates_and_all_panels(): void
     {
-        $user = User::factory()->create(['name' => 'Anggia Skyee']);
+        $user = User::factory()->create(['name' => 'Guru BK SMK PGRI Telagasari']);
         $kelas = Kelas::factory()->create(['tingkat' => 'XI', 'jurusan' => 'RPL', 'nomor_rombel' => '1', 'nama_kelas' => 'XI RPL 1']);
         $siswa = Siswa::factory()->create(['kelas_id' => $kelas->id, 'nama' => 'Ahmad Rizky']);
         $kategori = KategoriPelanggaran::factory()->create(['nama' => 'Keterlambatan', 'poin' => 5, 'aktif' => true]);

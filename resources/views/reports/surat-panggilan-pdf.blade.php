@@ -53,7 +53,7 @@
             <td style="text-align:center;">
                 Telagasari, {{ now()->locale('id')->translatedFormat('d F Y') }}<br>
                 Guru Bimbingan &amp; Konseling,<br><br><br><br>
-                <strong><u>{{ $pembinaan->pembina?->name ?? 'Anggia Skyee' }}</u></strong>
+                <strong><u>{{ $pembinaan->pembina?->name ?? 'Guru BK SMK PGRI Telagasari' }}</u></strong>
             </td>
         </tr>
     </table>

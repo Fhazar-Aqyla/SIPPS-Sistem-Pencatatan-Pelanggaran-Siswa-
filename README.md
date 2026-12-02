@@ -105,7 +105,7 @@ php artisan serve
 ```
 
 Akses sistem di browser: `http://localhost:8000`  
-Akun Default Guru BK: `anggiaskyee` | Sandi: `password123`
+Akun Default Guru BK: `gurubk` | Sandi: `password123`
 
 ---
 

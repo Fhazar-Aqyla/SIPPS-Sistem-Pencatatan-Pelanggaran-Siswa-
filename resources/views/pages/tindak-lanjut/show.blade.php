@@ -136,7 +136,7 @@
                     <div>
                         <label class="block text-xs font-medium text-[#787373] mb-1.5">Dicatat Oleh</label>
                         <div class="w-full h-11 px-4 rounded-xl bg-[#E5ECE6] border border-[#DCE5DD] text-sm font-medium text-[#1A1A1A] flex items-center">
-                            {{ auth()->user()?->name ?? 'Anggia Skyee' }}
+                            {{ auth()->user()?->name ?? 'Guru BK SMK PGRI Telagasari' }}
                         </div>
                     </div>
                 </div>
