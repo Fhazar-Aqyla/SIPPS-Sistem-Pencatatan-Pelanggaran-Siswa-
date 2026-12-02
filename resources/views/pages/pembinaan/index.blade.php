@@ -118,7 +118,7 @@
                                 <td class="py-4 px-5 text-center font-medium text-[#1A1A1A]">{{ $item->siswa?->nama ?? '-' }}</td>
                                 <td class="py-4 px-5 text-center text-[#787373]">{{ $item->siswa?->kelas?->nama_kelas ?? '-' }}</td>
                                 <td class="py-4 px-5 text-center">
-                                    <span class="px-3 py-1 rounded-full bg-[#DCE5DD]/70 text-[#4B5563] text-xs font-medium">{{ $item->jenis_pembinaan }}</span>
+                                    <span class="text-[#4B5563] text-xs font-medium">{{ $item->jenis_pembinaan }}</span>
                                 </td>
                                 <td class="py-4 px-5 text-center text-[#1A1A1A] font-medium">{{ $item->pembina?->name ?? '-' }}</td>
                                 <td class="py-4 px-5">

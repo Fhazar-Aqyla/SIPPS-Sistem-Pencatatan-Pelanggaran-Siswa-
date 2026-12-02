@@ -144,7 +144,7 @@
                                     {{ $item->siswa?->kelas?->nama_kelas ?? '-' }}
                                 </td>
                                 <td class="py-4 px-5 text-center">
-                                    <span class="px-3 py-1 rounded-full bg-[#DCE5DD]/70 text-[#4B5563] text-xs font-medium">
+                                    <span class="text-[#4B5563] text-xs font-medium">
                                         {{ $item->kategori?->nama ?? '-' }}
                                     </span>
                                 </td>
@@ -152,7 +152,7 @@
                                     {{ $item->deskripsi }}
                                 </td>
                                 <td class="py-4 px-5 text-center">
-                                    <x-ui.badge-poin :poin="$item->poin" />
+                                    <x-ui.badge-poin :poin="$item->poin" plain />
                                 </td>
                                 <td class="py-4 px-5">
                                     <div class="flex items-center justify-center gap-2">

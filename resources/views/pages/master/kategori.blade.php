@@ -61,12 +61,12 @@
                                     {{ $kategori->firstItem() + $index }}.
                                 </td>
                                 <td class="py-4 px-6 text-center">
-                                    <span class="inline-flex items-center px-3.5 py-1 rounded-full bg-[#DCE5DD]/70 text-[#4B5563] text-xs font-medium">
+                                    <span class="text-[#4B5563] text-xs font-medium">
                                         {{ $item->nama }}
                                     </span>
                                 </td>
                                 <td class="py-4 px-6 text-center">
-                                    <x-ui.badge-poin :poin="$item->poin" />
+                                    <x-ui.badge-poin :poin="$item->poin" plain />
                                 </td>
                                 <td class="py-4 px-6">
                                     <div class="flex items-center justify-center gap-2">

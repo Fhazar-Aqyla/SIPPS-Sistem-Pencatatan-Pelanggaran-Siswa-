@@ -110,7 +110,7 @@
                                 <td class="py-4 px-5 text-center text-[#1A1A1A] font-medium">{{ $item->pembinaan?->pembina?->name ?? '-' }}</td>
                                 <td class="py-4 px-5 text-center text-[#787373] whitespace-nowrap">{{ $item->tanggal?->locale('id')->translatedFormat('d M Y') }}</td>
                                 <td class="py-4 px-5 text-center">
-                                    <x-ui.badge-status :status="$item->status" />
+                                    <x-ui.badge-status :status="$item->status" plain />
                                 </td>
                                 <td class="py-4 px-5">
                                     <div class="flex items-center justify-center gap-2">

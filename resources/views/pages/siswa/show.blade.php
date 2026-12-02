@@ -252,10 +252,10 @@
                                 <tr>
                                     <td class="py-4 px-4 text-[#787373]">{{ $pel->tanggal_kejadian->locale('id')->translatedFormat('d M Y') }}</td>
                                     <td class="py-4 px-4 text-center">
-                                        <span class="px-3 py-1 rounded-full bg-[#E5ECE6] text-[#4B5563] text-xs font-medium">{{ $pel->kategori?->nama ?? '-' }}</span>
+                                        <span class="text-[#4B5563] text-xs font-medium">{{ $pel->kategori?->nama ?? '-' }}</span>
                                     </td>
                                     <td class="py-4 px-4 text-[#787373]">{{ $pel->deskripsi }}</td>
-                                    <td class="py-4 px-4 text-center"><x-ui.badge-poin :poin="$pel->poin" /></td>
+                                    <td class="py-4 px-4 text-center"><x-ui.badge-poin :poin="$pel->poin" plain /></td>
                                     <td class="py-4 px-4 text-center">
                                         <a href="{{ Route::has('pelanggaran.show') ? route('pelanggaran.show', $pel) : '#' }}"
                                            class="inline-flex items-center px-4 py-1.5 rounded-full bg-[#FED000] hover:bg-[#ebbf00] text-[#1A1A1A] text-xs font-semibold">
@@ -292,7 +292,7 @@
                                 <tr>
                                     <td class="py-4 px-4 text-[#787373]">{{ $pmb->tanggal_pembinaan->locale('id')->translatedFormat('d M Y') }}</td>
                                     <td class="py-4 px-4 text-center">
-                                        <span class="px-3 py-1 rounded-full bg-[#E5ECE6] text-[#4B5563] text-xs font-medium">{{ $pmb->jenis_pembinaan }}</span>
+                                        <span class="text-[#4B5563] text-xs font-medium">{{ $pmb->jenis_pembinaan }}</span>
                                     </td>
                                     <td class="py-4 px-4 text-[#787373]">{{ \Illuminate\Support\Str::limit($pmb->catatan ?? '-', 65) }}</td>
                                     <td class="py-4 px-4 text-center text-[#1A1A1A] font-medium">{{ $pmb->pembina?->name ?? '-' }}</td>

@@ -175,7 +175,7 @@
                                 <td class="py-4 px-5 text-center text-[#787373]">{{ $item->siswa?->nis ?? '-' }}</td>
                                 <td class="py-4 px-5 text-center text-[#787373]">{{ $item->siswa?->kelas?->nama_kelas ?? '-' }}</td>
                                 <td class="py-4 px-5 text-center text-[#787373]">{{ $item->tanggal_pemantauan?->locale('id')->translatedFormat('d M Y') }}</td>
-                                <td class="py-4 px-5 text-center"><x-ui.badge-status :status="$item->status" /></td>
+                                <td class="py-4 px-5 text-center"><x-ui.badge-status :status="$item->status" plain /></td>
                                 <td class="py-4 px-5">
                                     <div class="flex items-center justify-center gap-2">
                                         <a href="{{ route('perkembangan.show', $item) }}" title="Lihat Detail"

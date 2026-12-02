@@ -139,7 +139,7 @@
                                 <td class="py-4 px-6 text-center text-[#787373]">{{ $siswa->kelas?->nama_kelas ?? '-' }}</td>
                                 <td class="py-4 px-6 text-center text-[#787373]">{{ $siswa->jenis_kelamin }}</td>
                                 <td class="py-4 px-6 text-center">
-                                    <x-ui.badge-status :status="$siswa->status" />
+                                    <x-ui.badge-status :status="$siswa->status" plain />
                                 </td>
                                 <td class="py-4 px-6">
                                     <div class="flex items-center justify-center gap-2">

@@ -404,9 +404,9 @@
                                 <td class="py-4 px-5 text-center font-medium text-[#1A1A1A]">{{ $pel->siswa?->nama ?? '-' }}</td>
                                 <td class="py-4 px-5 text-center text-[#787373]">{{ $pel->siswa?->kelas?->nama_kelas ?? '-' }}</td>
                                 <td class="py-4 px-5 text-center">
-                                    <span class="px-3 py-1 rounded-full bg-[#DCE5DD]/70 text-[#4B5563] text-xs font-medium">{{ $pel->kategori?->nama ?? '-' }}</span>
+                                    <span class="text-[#4B5563] text-xs font-medium">{{ $pel->kategori?->nama ?? '-' }}</span>
                                 </td>
-                                <td class="py-4 px-5 text-center"><x-ui.badge-poin :poin="$pel->poin" /></td>
+                                <td class="py-4 px-5 text-center"><x-ui.badge-poin :poin="$pel->poin" plain /></td>
                                 <td class="py-4 px-5">
                                     <div class="flex items-center justify-center gap-2">
                                         <a href="{{ route('pelanggaran.show', $pel) }}"

@@ -83,7 +83,7 @@
                         @foreach($riwayatPemantauan as $riwayat)
                             <tr>
                                 <td class="py-4 px-4 font-semibold text-[#1A1A1A] whitespace-nowrap">{{ $riwayat->tanggal_pemantauan?->locale('id')->translatedFormat('d M Y') }}</td>
-                                <td class="py-4 px-4"><x-ui.badge-status :status="$riwayat->status" /></td>
+                                <td class="py-4 px-4"><x-ui.badge-status :status="$riwayat->status" plain /></td>
                                 <td class="py-4 px-4 text-[#787373] text-xs leading-relaxed">{{ $riwayat->catatan ?? '-' }}</td>
                                 <td class="py-4 px-4 text-[#787373] whitespace-nowrap">{{ $riwayat->pencatat?->name ?? '-' }}</td>
                             </tr>
