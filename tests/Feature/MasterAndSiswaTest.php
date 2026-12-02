@@ -121,4 +121,19 @@ class MasterAndSiswaTest extends TestCase
             ->get("/siswa/{$siswa->id}/rekap-pdf")
             ->assertStatus(200);
     }
+
+    public function test_pagination_always_renders_controls_on_single_page(): void
+    {
+        $user = User::factory()->create();
+        KategoriPelanggaran::factory()->count(7)->create();
+
+        $response = $this->actingAs($user)->get('/master/kategori');
+
+        $response->assertStatus(200)
+            ->assertSee('Showing 1 - 7 of 7 data')
+            ->assertDontSee('name="per_page"', false)
+            ->assertSee('&lt; Prev', false)
+            ->assertSee('Next &gt;', false)
+            ->assertSee('aria-disabled="true"', false);
+    }
 }

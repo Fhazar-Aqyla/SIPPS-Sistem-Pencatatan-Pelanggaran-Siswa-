@@ -4,9 +4,8 @@
     $isMaster = request()->routeIs('master.*');
     $isProfile = request()->routeIs('profile.*');
     $user = auth()->user();
-    $avatarPath = $user?->foto && file_exists(public_path($user->foto))
-        ? asset($user->foto)
-        : asset('images/app/avatar-anggia.png');
+    $avatarPath = $user?->avatarUrl() ?? asset('images/app/avatar-anggia.png');
+    $isDefaultAvatar = $user ? $user->usesDefaultAvatar() : true;
 @endphp
 
 <aside :class="sidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'"
@@ -139,7 +138,7 @@
             <div class="w-10 h-10 rounded-full overflow-hidden border border-[#DCE5DD] shrink-0 bg-[#E5E7EB]">
                 <img src="{{ $avatarPath }}"
                      alt="{{ $user?->name ?? 'Guru BK SMK PGRI Telagasari' }}"
-                     class="w-full h-full object-cover object-top scale-[2.1] translate-y-2.5" />
+                     class="w-full h-full object-cover {{ $isDefaultAvatar ? 'object-top scale-[2.1] translate-y-2.5' : 'object-center' }}" />
             </div>
             <div class="min-w-0">
                 <div class="font-serif font-semibold text-sm text-[#1A1A1A] truncate">

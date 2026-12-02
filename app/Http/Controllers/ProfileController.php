@@ -6,6 +6,7 @@ use App\Http\Requests\UpdateProfileRequest;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
 
 class ProfileController extends Controller
@@ -19,7 +20,19 @@ class ProfileController extends Controller
 
     public function update(UpdateProfileRequest $request): RedirectResponse
     {
-        $request->user()->update($request->validated());
+        $user = $request->user();
+        $data = $request->validated();
+        unset($data['foto']);
+
+        if ($request->hasFile('foto')) {
+            if ($user->foto && ! str_starts_with($user->foto, 'images/')) {
+                Storage::disk('public')->delete($user->foto);
+            }
+
+            $data['foto'] = $request->file('foto')->store('avatars', 'public');
+        }
+
+        $user->update($data);
 
         return back()->with('success', 'Informasi profil berhasil diperbarui.');
     }

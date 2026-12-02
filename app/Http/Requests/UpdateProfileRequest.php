@@ -20,6 +20,7 @@ class UpdateProfileRequest extends FormRequest
         return [
             'name' => ['required', 'string', 'max:150'],
             'email' => ['required', 'email', 'max:100', Rule::unique('users', 'email')->ignore($this->user()->id)],
+            'foto' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
         ];
     }
 
@@ -32,6 +33,9 @@ class UpdateProfileRequest extends FormRequest
             'name.required' => 'Nama guru wajib diisi.',
             'email.required' => 'Email guru wajib diisi.',
             'email.unique' => 'Email tersebut sudah digunakan oleh akun lain.',
+            'foto.image' => 'File foto profil harus berupa gambar.',
+            'foto.mimes' => 'Format foto profil harus JPG, JPEG, PNG, atau WEBP.',
+            'foto.max' => 'Ukuran foto profil maksimal 2MB.',
         ];
     }
 }
